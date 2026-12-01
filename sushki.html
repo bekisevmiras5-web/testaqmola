@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqmola Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #269f67;
+  --green-dark: #168653;
+  --black: #17191c;
+  --gray: #70757b;
+  --white: #ffffff;
+  --light: #f5f7f5;
+  --orange: #f0a13a;
+  --blue: #536fbe;
+  --border: #e5e7e8;
+  --shadow: 0 12px 34px rgba(20,25,30,.07);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  height: 78px;
+  width: 100%;
+  padding-inline: max(24px, calc((100% - 1180px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--white);
+  box-shadow: 0 4px 16px rgba(20,25,30,.06);
+  transition: transform .3s ease;
+}
+
+header.header-hidden {
+  transform: translateY(-100%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle,
+    #17191c 0 25%,
+    #85898d 27% 40%,
+    #d9dcde 42% 56%,
+    #f4f5f5 58% 70%,
+    transparent 72%);
+  position: relative;
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  width: 49px;
+  height: 10px;
+  border-radius: 50%;
+  border-top: 3px solid #aeb3b6;
+  transform: rotate(-8deg);
+}
+
+.brand-name {
+  font: 800 20px Manrope;
+}
+
+.brand-tag {
+  font-size: 10px;
+  color: var(--gray);
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+nav a {
+  position: relative;
+  padding-bottom: 5px;
+  white-space: nowrap;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+
+nav a.active {
+  color: var(--green);
+}
+
+nav a.active::after {
+  transform: scaleX(1);
+}
+
+main section,
+footer[id] {
+  scroll-margin-top: 96px;
+}
+
+.search {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  width: 260px;
+  display: flex;
+  gap: 10px;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font: inherit;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.join, .login {
+  padding: 12px 19px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.join {
+  background: var(--green);
+  color: white;
+}
+
+.join:hover {
+  background: var(--green-dark);
+}
+
+.login {
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--black);
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--black);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .sun-icon {
+  display: none;
+}
+
+body.dark-theme {
+  --black: #edf2ef;
+  --gray: #aab5af;
+  --white: #171b19;
+  --light: #202622;
+  --border: #313936;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .24);
+  background: #111513;
+  color: var(--black);
+}
+
+body.dark-theme header {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .26);
+}
+
+body.dark-theme .hero {
+  background:
+    linear-gradient(90deg,
+      rgba(17,21,19,.97),
+      rgba(17,21,19,.84) 12%,
+      rgba(17,21,19,.18) 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/8/8f/Central_Park_in_Kokshetau.jpg")
+    center/cover;
+}
+
+body.dark-theme .hero p {
+  color: #c0c8c3;
+}
+
+body.dark-theme .search input,
+body.dark-theme .auth-form input,
+body.dark-theme .auth-form textarea {
+  background: var(--white);
+  color: var(--black);
+}
+
+body.dark-theme .quick-icon,
+body.dark-theme .auth-avatar,
+body.dark-theme .auth-profile-photo {
+  background: #26352e;
+}
+
+body.dark-theme .card,
+body.dark-theme .quick-strip {
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+}
+
+body.dark-theme .auth-menu-actions button:last-child,
+body.dark-theme .auth-secondary,
+body.dark-theme .auth-close {
+  background: #252b28;
+  color: var(--black);
+}
+
+body.dark-theme .auth-profile-details {
+  background: #202622;
+}
+
+body.dark-theme .theme-toggle .moon-icon {
+  display: none;
+}
+
+body.dark-theme .theme-toggle .sun-icon {
+  display: block;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  padding: 13px 22px;
+  background: var(--green);
+  color: white;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 510px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  padding: 60px 7%;
+  background:
+    linear-gradient(90deg,
+      rgba(255,255,255,.97),
+      rgba(255,255,255,.82) 12%,
+      rgba(255,255,255,.1) 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/8/8f/Central_Park_in_Kokshetau.jpg")
+    center/cover;
+  box-shadow: var(--shadow);
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.eyebrow {
+  color: var(--green-dark);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font: 800 clamp(42px,5vw,66px)/1.05 Manrope;
+  letter-spacing: -3px;
+  margin: 16px 0;
+}
+
+.hero h1 span {
+  color: var(--green-dark);
+}
+
+.hero p {
+  color: #515b56;
+  font-size: 15px;
+  max-width: 430px;
+  margin-bottom: 25px;
+}
+
+/* QUICK FEATURES */
+
+.quick-strip {
+  width: min(920px, calc(100% - 80px));
+  margin: -28px auto 55px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-right: 1px solid var(--border);
+}
+
+.quick-item:last-child {
+  border: none;
+}
+
+.quick-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e9f6ef;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  font-size: 19px;
+}
+
+.quick-item strong {
+  font-size: 11px;
+  display: block;
+}
+
+.quick-item small {
+  font-size: 9px;
+  color: var(--gray);
+}
+
+.quick-item {
+  color: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.quick-item:hover {
+  background: var(--light);
+  transform: translateY(-2px);
+}
+
+.quick-item.active-feature {
+  background: var(--light);
+  color: var(--green-dark);
+}
+
+/* HUB SECTIONS */
+
+.hub-section {
+  scroll-margin-top: 96px;
+  margin-bottom: 60px;
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  display: none;
+  animation: hubSectionIn .32s ease;
+}
+
+.hub-section.active {
+  display: block;
+}
+
+@keyframes hubSectionIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hub-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.hub-toolbar h2 {
+  font: 800 28px Manrope;
+  margin-top: 7px;
+}
+
+.hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.hub-button,
+.hub-link-button,
+.vote-button,
+.member-button,
+.development-tab {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--black);
+  padding: 11px 14px;
+  font: 700 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.hub-button.primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.hub-button:hover,
+.hub-link-button:hover,
+.vote-button:hover,
+.member-button:hover,
+.development-tab:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-1px);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.hub-card {
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--white);
+  padding: 18px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(20,25,30,.07);
+}
+
+.hub-card h3 {
+  font: 800 16px Manrope;
+  margin: 8px 0;
+}
+
+.hub-card p {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.project-status,
+.hub-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 30px;
+  background: var(--light);
+  color: var(--green-dark);
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.support-list,
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.support-list span,
+.skill-list span {
+  border-radius: 30px;
+  background: var(--light);
+  color: var(--gray);
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.project-footer,
+.member-footer,
+.development-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--gray);
+}
+
+.vote-button.voted {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.hub-search,
+.hub-filter {
+  width: 220px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--black);
+  padding: 11px 12px;
+  outline: none;
+  font: 12px "DM Sans", sans-serif;
+}
+
+.hub-search:focus,
+.hub-filter:focus,
+.hub-form input:focus,
+.hub-form textarea:focus,
+.hub-form select:focus {
+  border-color: var(--green);
+}
+
+.hub-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0 22px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--light);
+}
+
+.hub-form.hidden {
+  display: none;
+}
+
+.hub-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--gray);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hub-form label.full {
+  grid-column: 1/-1;
+}
+
+.hub-form input,
+.hub-form textarea,
+.hub-form select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--black);
+  padding: 11px 12px;
+  outline: none;
+  font: 12px "DM Sans", sans-serif;
+}
+
+.hub-form textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.hub-form-actions {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.member-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e9f6ef;
+  color: var(--green-dark);
+  font: 800 16px Manrope;
+}
+
+body.dark-theme .member-avatar {
+  background: #26352e;
+}
+
+.development-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.development-tab.active {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.development-panel {
+  display: none;
+}
+
+.development-panel.active {
+  display: grid;
+}
+
+.partner-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.partner-card {
+  min-height: 92px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 12px;
+  color: var(--gray);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hub-empty {
+  grid-column: 1/-1;
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  color: var(--gray);
+}
+
+/* SECTIONS */
+
+section {
+  margin-bottom: 60px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.section-head h2 {
+  font: 800 25px Manrope;
+  margin-top: 6px;
+}
+
+.section-link {
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 7px 24px rgba(0,0,0,.04);
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-image {
+  height: 185px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.tag {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: var(--green);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tag.blue { background: var(--blue); }
+.tag.orange { background: var(--orange); }
+
+.card-body {
+  padding: 17px;
+}
+
+.card h3 {
+  font: 800 16px Manrope;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gray);
+}
+
+.card-meta b {
+  color: var(--green);
+}
+
+/* NEWS CARD */
+
+#news .cards {
+  align-items: stretch;
+}
+
+#news .card {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+#news .card:hover {
+  border-color: rgba(38, 159, 103, .55);
+  box-shadow: 0 14px 34px rgba(20,25,30,.10);
+  transform: translateY(-6px);
+}
+
+#news .card-image {
+  height: 190px;
+  flex: 0 0 190px;
+  background-size: cover;
+  background-position: center;
+}
+
+#news .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 19px 16px;
+}
+
+#news .card h3 {
+  min-height: 44px;
+  margin-bottom: 7px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+#news .card p {
+  min-height: 58px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+#news .card-meta {
+  margin-top: auto;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+/* MISSION */
+
+.mission {
+  background: var(--light);
+  border-radius: 24px;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.mission h2 {
+  font: 800 29px/1.2 Manrope;
+  margin: 12px 0;
+}
+
+.mission p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.mission-image {
+  min-height: 230px;
+  border-radius: 18px;
+  background: url("photo/teamwork2.jpg") center/cover;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-bottom: 60px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border-right: 1px solid var(--border);
+}
+
+.stat-icon {
+  font-size: 24px;
+  color: var(--green);
+}
+
+.stat strong {
+  display: block;
+  font: 800 21px Manrope;
+}
+
+.stat small {
+  color: var(--gray);
+  font-size: 10px;
+}
+
+/* BANNER */
+
+.banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #174b3a;
+  color: white;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 55px;
+}
+
+.banner-image {
+  min-height: 260px;
+  background: url("photo/teamwork.jpg") center/cover;
+}
+
+.banner-content {
+  padding: 35px;
+  align-self: center;
+}
+
+.banner h2 {
+  font: 800 28px Manrope;
+  margin: 12px 0;
+}
+
+.banner p {
+  font-size: 12px;
+  color: #d5e2dc;
+  margin-bottom: 20px;
+}
+
+.banner .eyebrow {
+  color: #f4b56c;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 30px;
+}
+
+footer h4 {
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+footer p, footer a {
+  display: block;
+  font-size: 11px;
+  color: var(--gray);
+  margin-bottom: 9px;
+}
+
+footer a:hover {
+  color: var(--green);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--gray);
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  nav { gap: 12px; }
+  .search { display: none; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .cards .card:last-child { display: none; }
+  .footer-grid { grid-template-columns: repeat(2,1fr); }
+  .hub-grid { grid-template-columns: repeat(2,1fr); }
+  .partner-list { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width: 620px) {
+  .container { width: calc(100% - 30px); }
+
+  header.container {
+    width: 100%;
+    height: auto;
+    min-height: 70px;
+    gap: 10px;
+    padding: 8px 15px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 5px 0;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a { flex: 0 0 auto; }
+
+  .header-buttons { order: 2; }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  main section,
+  footer[id] {
+    scroll-margin-top: 130px;
+  }
+
+  .brand-name { font-size: 17px; }
+
+  .join, .login {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 490px;
+    padding: 35px 22px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .quick-strip {
+    width: calc(100% - 35px);
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    padding: 16px 8px;
+  }
+
+  .quick-item {
+    border: none;
+    padding: 0 5px;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cards .card:last-child {
+    display: block;
+  }
+
+  #news .card {
+    min-height: 0;
+  }
+
+  #news .card-image {
+    height: 210px;
+    flex-basis: 210px;
+  }
+
+  #news .card h3,
+  #news .card p {
+    min-height: 0;
+  }
+
+  .mission {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .mission h2 {
+    font-size: 25px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .stat:nth-child(2) {
+    border: none;
+  }
+
+  .banner {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-image {
+    min-height: 180px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hub-section {
+    padding: 22px 16px;
+  }
+
+  .hub-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-actions,
+  .development-tabs {
+    width: 100%;
+  }
+
+  .hub-search,
+  .hub-filter {
+    width: 100%;
+  }
+
+  .hub-form {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-form label.full,
+  .hub-form-actions {
+    grid-column: 1;
+  }
+
+  .partner-list {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* AUTHENTICATION + PROFILE */
+.auth-area { position:relative; display:flex; align-items:center; gap:10px; }
+.auth-avatar {
+  width:44px;height:44px;border-radius:50%;border:2px solid #e5f2ea;
+  object-fit:cover;cursor:pointer;background:#e9f6ef;
+}
+.auth-avatar-button { border:0;background:transparent;padding:0;display:flex;align-items:center;cursor:pointer; }
+.auth-menu {
+  position:absolute;right:0;top:56px;width:285px;background:var(--white);border:1px solid var(--border);
+  border-radius:16px;box-shadow:var(--shadow);padding:18px;z-index:1200;display:none;
+}
+.auth-menu.open { display:block; }
+.auth-menu-head { display:flex;align-items:center;gap:12px;margin-bottom:14px; }
+.auth-menu-head img { width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e9f6ef; }
+.auth-menu-head strong { display:block;font-size:14px; }
+.auth-menu-head small { color:var(--gray);font-size:11px;overflow-wrap:anywhere; }
+.auth-menu p {font-size:12px;color:var(--gray);line-height:1.5;margin:7px 0;}
+.auth-menu-actions {display:grid;gap:8px;margin-top:14px;}
+.auth-menu-actions button,.auth-submit,.auth-secondary {
+  border:0;border-radius:10px;padding:11px 14px;font:700 13px "DM Sans",sans-serif;cursor:pointer;
+}
+.auth-menu-actions button:first-child,.auth-submit {background:var(--green);color:#fff;}
+.auth-menu-actions button:last-child,.auth-secondary {background:#f2f4f2;color:var(--black);}
+.auth-modal-backdrop {
+  position:fixed;inset:0;background:rgba(15,20,17,.52);display:none;align-items:center;justify-content:center;
+  padding:18px;z-index:3000;
+}
+.auth-modal-backdrop.open {display:flex;}
+.auth-modal {
+  width:min(440px,100%);max-height:90vh;overflow:auto;background:var(--white);border-radius:20px;
+  padding:26px;box-shadow:0 20px 70px rgba(0,0,0,.2);position:relative;
+}
+.auth-modal h2 {font:800 24px Manrope;margin-bottom:7px;}
+.auth-modal .auth-subtitle {font-size:12px;color:var(--gray);margin-bottom:20px;line-height:1.5;}
+.auth-close {
+  position:absolute;right:17px;top:14px;border:0;background:#f2f4f2;border-radius:50%;
+  width:32px;height:32px;font-size:20px;cursor:pointer;
+}
+.auth-form {display:grid;gap:12px;}
+.auth-form label {font-size:11px;font-weight:700;color:var(--black);display:grid;gap:6px;}
+.auth-form input,.auth-form textarea {
+  width:100%;border:1px solid var(--border);border-radius:10px;padding:12px;
+  font:13px "DM Sans",sans-serif;outline:none;background:#fff;
+}
+.auth-form input:focus,.auth-form textarea:focus {border-color:var(--green);}
+.auth-form textarea {resize:vertical;min-height:75px;}
+.auth-form .auth-submit {margin-top:4px;}
+.auth-switch {font-size:12px;text-align:center;color:var(--gray);margin-top:15px;}
+.auth-switch button {border:0;background:none;color:var(--green-dark);font-weight:800;cursor:pointer;}
+.auth-message {font-size:12px;line-height:1.5;margin-top:12px;color:var(--green-dark);min-height:16px;}
+.auth-message.error {color:#c0392b;}
+.auth-profile-photo {width:88px;height:88px;border-radius:50%;object-fit:cover;background:#e9f6ef;display:block;margin:0 auto 12px;}
+.auth-profile-name {text-align:center;font:800 19px Manrope;margin-bottom:4px;}
+.auth-profile-email {text-align:center;font-size:12px;color:var(--gray);margin-bottom:18px;overflow-wrap:anywhere;}
+.auth-profile-details {background:#f7f9f7;border-radius:12px;padding:13px;margin-bottom:14px;}
+.auth-profile-details div {font-size:12px;padding:6px 0;border-bottom:1px solid #e8ece8;overflow-wrap:anywhere;}
+.auth-profile-details div:last-child {border:0;}
+.auth-profile-details span {color:var(--gray);}
+.auth-hidden {display:none!important;}
+@media(max-width:620px) {
+  .auth-menu {right:0;width:min(285px,calc(100vw - 30px));}
+  .auth-modal {padding:22px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="container">
+
+  <a href="#home" class="brand">
+    <div class="logo"></div>
+    <div>
+      <div class="brand-name">Aqmola Hub</div>
+      <div class="brand-tag">Create. Connect. Innovate.</div>
+    </div>
+  </a>
+
+  <nav aria-label="Основная навигация">
+    <a href="#home">Главная</a>
+    <a href="#directions">Направления</a>
+    <a href="#events">Мероприятия</a>
+    <a href="#news">Новости</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+
+  <div class="search">
+    <span>⌕</span>
+    <input type="search" placeholder="Поиск по порталу">
+  </div>
+
+  <div class="auth-area" id="authArea">
+    <div class="header-buttons" id="authGuestButtons">
+      <button type="button" class="join" id="joinButton" style="border:0;cursor:pointer;font:inherit;">Присоединиться</button>
+      <button type="button" class="login" id="loginButton" style="cursor:pointer;font:inherit;">Войти</button>
+    </div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Включить темную тему" title="Сменить тему">
+      <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>
+      </svg>
+      <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+      </svg>
+    </button>
+    <button type="button" class="auth-avatar-button auth-hidden" id="profileAvatarButton" aria-label="Открыть профиль">
+      <img class="auth-avatar" id="headerAvatar" alt="Фото профиля">
+    </button>
+    <div class="auth-menu" id="profileMenu">
+      <div class="auth-menu-head">
+        <img id="menuAvatar" alt="Фото профиля">
+        <div><strong id="menuName">Пользователь</strong><small id="menuEmail"></small></div>
+      </div>
+      <p id="menuBio">Участник сообщества Aqmola Hub</p>
+      <div class="auth-menu-actions">
+        <button type="button" id="openProfileButton">Мой профиль</button>
+        <button type="button" id="editProfileButton">Редактировать профиль</button>
+        <button type="button" id="logoutButton">Выйти из аккаунта</button>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Инновации начинаются здесь</div>
+
+    <h1>
+      Ideas into
+      <span>Innovation.</span>
+    </h1>
+
+    <p>
+      Объединяем людей, технологии и идеи,
+      чтобы создавать новые возможности
+      для Акмолинской области.
+    </p>
+
+    <a href="#about" class="btn">Узнать о нас →</a>
+  </div>
+</section>
+
+<!-- QUICK FEATURES -->
+<div class="quick-strip">
+
+  <a class="quick-item" href="#ideas" data-hub-section="ideas">
+    <div class="quick-icon">✦</div>
+    <div><strong>Новые идеи</strong><small>От идеи к проекту</small></div>
+  </a>
+
+  <a class="quick-item" href="#community" data-hub-section="community">
+    <div class="quick-icon">⌘</div>
+    <div><strong>Сообщество</strong><small>Люди и команды</small></div>
+  </a>
+
+  <a class="quick-item" href="#development" data-hub-section="development">
+    <div class="quick-icon">↗</div>
+    <div><strong>Развитие</strong><small>Знания и поддержка</small></div>
+  </a>
+
+  <a class="quick-item" href="#socials" data-hub-section="socials">
+    <div class="quick-icon">◎</div>
+    <div><strong>Социальные сети</strong><small>Будь в центре событий</small></div>
+  </a>
+
+</div>
+
+<!-- NEW IDEAS SECTION -->
+<section class="hub-section" id="ideas">
+  <div class="hub-toolbar">
+    <div>
+      <div class="eyebrow">Экосистема проектов</div>
+      <h2>Новые идеи</h2>
+    </div>
+    <div class="hub-actions">
+      <select class="hub-filter" id="projectStatusFilter" aria-label="Фильтр статуса проекта">
+        <option value="all">Все статусы</option>
+        <option value="Идея">Идея</option>
+        <option value="Поиск команды">Поиск команды</option>
+        <option value="Разработка">Разработка</option>
+        <option value="Реализован">Реализован</option>
+      </select>
+      <button type="button" class="hub-button primary" id="showProjectForm">Опубликовать проект</button>
+    </div>
+  </div>
+
+  <form class="hub-form hidden" id="projectForm">
+    <label>Название проекта<input name="title" required maxlength="80" placeholder="Например, Smart Aqmola"></label>
+    <label>Статус проекта
+      <select name="status">
+        <option>Идея</option>
+        <option>Поиск команды</option>
+        <option>Разработка</option>
+        <option>Реализован</option>
+      </select>
+    </label>
+    <label class="full">Описание проекта<textarea name="description" required maxlength="500" placeholder="Расскажите о задаче, решении и пользователях"></textarea></label>
+    <label class="full">Необходимая поддержка
+      <select name="support" multiple size="3">
+        <option>Финансирование</option>
+        <option>Команда</option>
+        <option>Оборудование</option>
+        <option>Продвижение</option>
+        <option>Консультация</option>
+      </select>
+    </label>
+    <div class="hub-form-actions">
+      <button type="button" class="hub-button" id="cancelProjectForm">Отмена</button>
+      <button type="submit" class="hub-button primary">Опубликовать</button>
+    </div>
+  </form>
+
+  <div class="hub-grid" id="projectList"></div>
+</section>
+
+<!-- COMMUNITY SECTION -->
+<section class="hub-section" id="community">
+  <div class="hub-toolbar">
+    <div>
+      <div class="eyebrow">Люди и команды</div>
+      <h2>Сообщество</h2>
+    </div>
+    <div class="hub-actions">
+      <input class="hub-search" id="communitySearch" type="search" placeholder="Навыки, интересы, имя">
+      <button type="button" class="hub-button primary" id="showTeamForm">Создать команду</button>
+    </div>
+  </div>
+
+  <form class="hub-form hidden" id="teamForm">
+    <label>Название команды<input name="teamName" required maxlength="80" placeholder="Название команды"></label>
+    <label>Кого ищете<input name="roles" required maxlength="120" placeholder="Frontend, дизайнер, маркетолог"></label>
+    <label class="full">Кратко о проекте<textarea name="teamDescription" required maxlength="350"></textarea></label>
+    <div class="hub-form-actions">
+      <button type="button" class="hub-button" id="cancelTeamForm">Отмена</button>
+      <button type="submit" class="hub-button primary">Создать</button>
+    </div>
+  </form>
+
+  <div class="hub-grid" id="memberList"></div>
+  <div class="project-footer" id="teamList" style="align-items:flex-start;display:grid;grid-template-columns:repeat(2,1fr);"></div>
+</section>
+
+<!-- DEVELOPMENT SECTION -->
+<section class="hub-section" id="development">
+  <div class="hub-toolbar">
+    <div>
+      <div class="eyebrow">Знания и поддержка</div>
+      <h2>Развитие</h2>
+    </div>
+  </div>
+
+  <div class="development-tabs" role="tablist" aria-label="Подразделы развития">
+    <button type="button" class="development-tab active" data-development-panel="learning">Обучение</button>
+    <button type="button" class="development-tab" data-development-panel="mentorship">Менторство</button>
+    <button type="button" class="development-tab" data-development-panel="grants">Гранты и конкурсы</button>
+    <button type="button" class="development-tab" data-development-panel="career">Карьера</button>
+    <button type="button" class="development-tab" data-development-panel="knowledge">База знаний</button>
+  </div>
+
+  <div class="hub-grid development-panel active" id="learning">
+    <article class="hub-card"><span class="hub-tag">Курс</span><h3>Основы проектного мышления</h3><p>Практический курс для превращения идей в понятные проекты.</p><div class="development-footer"><span>Онлайн · 4 недели</span><button type="button" class="member-button">Записаться</button></div></article>
+    <article class="hub-card"><span class="hub-tag">Мастер-класс</span><h3>Digital-продвижение региона</h3><p>Инструменты для продвижения проектов и инициатив.</p><div class="development-footer"><span>27 ноября</span><button type="button" class="member-button">Подробнее</button></div></article>
+    <article class="hub-card"><span class="hub-tag">Вебинар</span><h3>Как собрать первую команду</h3><p>Как найти сотоварищей и распределить роли в команде.</p><div class="development-footer"><span>Онлайн · свободно</span><button type="button" class="member-button">Участвовать</button></div></article>
+  </div>
+  <div class="hub-grid development-panel" id="mentorship">
+    <article class="hub-card"><span class="hub-tag">Наставник</span><h3>Айгерим Нурланова</h3><p>Стратегия продукта и запуск стартапа.</p><div class="development-footer"><span>Астана · IT</span><button type="button" class="member-button">Запросить консультацию</button></div></article>
+    <article class="hub-card"><span class="hub-tag">Наставник</span><h3>Дамир Сапаров</h3><p>Привлечение инвестиций и работа с грантами.</p><div class="development-footer"><span>Кокшетау · Бизнес</span><button type="button" class="member-button">Запросить консультацию</button></div></article>
+  </div>
+  <div class="hub-grid development-panel" id="grants">
+    <article class="hub-card"><span class="hub-tag">Конкурс</span><h3>Aqmola Innovation Challenge</h3><p>Конкурс на развитие инновационных и социальных проектов региона.</p><div class="development-footer"><span>Приём заявок открыт</span><button type="button" class="member-button">Подать заявку</button></div></article>
+    <article class="hub-card"><span class="hub-tag">Грант</span><h3>Startup Seed</h3><p>Финансовая поддержка проектов на этапе прототипа.</p><div class="development-footer"><span>До 30 декабря</span><button type="button" class="member-button">Подробнее</button></div></article>
+  </div>
+  <div class="hub-grid development-panel" id="career">
+    <article class="hub-card"><span class="hub-tag">Стажировка</span><h3>Project Assistant</h3><p>Aqmola Hub ищет помощника проектов в образовательные и технологические команды.</p><div class="development-footer"><span>Кокшетау · гибрид</span><button type="button" class="member-button">Откликнуться</button></div></article>
+    <article class="hub-card"><span class="hub-tag">Вакансия</span><h3>Community Manager</h3><p>Развитие сообщества, организация встреч и работа с участниками.</p><div class="development-footer"><span>Полная занятость</span><button type="button" class="member-button">Откликнуться</button></div></article>
+  </div>
+  <div class="hub-grid development-panel" id="knowledge">
+    <article class="hub-card"><span class="hub-tag">Инструкция</span><h3>Как подготовить проект</h3><p>Структура описания, цели, аудитория, этапы и необходимые ресурсы.</p><div class="development-footer"><span>5 мин чтения</span><button type="button" class="member-button">Открыть</button></div></article>
+    <article class="hub-card"><span class="hub-tag">Шаблон</span><h3>Командное предложение</h3><p>Готовая структура для поиска партнёров и подачи заявки.</p><div class="development-footer"><span>DOCX</span><button type="button" class="member-button">Скачать</button></div></article>
+  </div>
+</section>
+
+<!-- SOCIAL NETWORKS SECTION -->
+<section class="hub-section" id="socials">
+  <div class="hub-toolbar">
+    <div>
+      <div class="eyebrow">Aqmola Hub онлайн</div>
+      <h2>Социальные сети</h2>
+    </div>
+  </div>
+
+  <div class="hub-grid">
+    <article class="hub-card">
+      <span class="hub-tag">Instagram</span>
+      <h3>Новости и фотографии</h3>
+      <p>События, истории участников и анонсы мероприятий Aqmola Hub.</p>
+      <div class="member-footer"><span>@aqmolahub</span><a class="member-button" href="https://www.instagram.com/aqmolahub/" target="_blank" rel="noopener">Открыть →</a></div>
+    </article>
+    <article class="hub-card">
+      <span class="hub-tag">Telegram</span>
+      <h3>Сводка анонсов</h3>
+      <p>Актуальные новости, проекты и возможности сообщества в Telegram.</p>
+      <div class="member-footer"><span>Aqmola Hub</span><a class="member-button" href="https://t.me/aqmolahub" target="_blank" rel="noopener">Открыть →</a></div>
+    </article>
+    <article class="hub-card">
+      <span class="hub-tag">YouTube</span>
+      <h3>Видео и вебинары</h3>
+      <p>Разговоры с экспертами, мастер-классы и записи встреч.</p>
+      <div class="member-footer"><span>Aqmola Hub</span><a class="member-button" href="https://www.youtube.com/@aqmolahub" target="_blank" rel="noopener">Открыть →</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="directions">
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Что мы развиваем</div>
+      <h2>Направления деятельности</h2>
+    </div>
+    <a href="#contacts" class="section-link">Все направления →</a>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag">01 / Сообщество</span>
+      </div>
+      <div class="card-body">
+        <h3>IT и технологии</h3>
+        <p>Развитие технологических компетенций, цифровых решений и профессионального сообщества.</p>
+        <div class="card-meta"><span>Технологии будущего</span><b>→</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag blue">02 / Бизнес</span>
+      </div>
+      <div class="card-body">
+        <h3>Стартапы и бизнес</h3>
+        <p>Среда для новых идей, команд, предпринимательских инициатив и проектов.</p>
+        <div class="card-meta"><span>От идеи к реализации</span><b>→</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag orange">03 / Образование</span>
+      </div>
+      <div class="card-body">
+        <h3>Обучение и развитие</h3>
+        <p>Мероприятия, знания и практические возможности для нового поколения.</p>
+        <div class="card-meta"><span>Учись и создавай</span><b>→</b></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="about">
+
+  <div>
+    <div class="eyebrow">О Aqmola Hub</div>
+
+    <h2>
+      Создаём пространство,
+      где идеи становятся возможностями.
+    </h2>
+
+    <p>
+      Наша цель — объединять активных людей,
+      организации и инициативы для развития
+      инноваций, предпринимательства и технологий
+      в Акмолинской области.
+    </p>
+
+    <a href="#contacts" class="btn">Подробнее о компании →</a>
+  </div>
+
+  <div class="mission-image"></div>
+
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Будьте в центре событий</div>
+      <h2>Предстоящие мероприятия</h2>
+    </div>
+    <a href="#contacts" class="section-link">Все мероприятия →</a>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag">Хакатон</span>
+      </div>
+      <div class="card-body">
+        <h3>Aqmola Tech Meetup</h3>
+        <p>Встреча разработчиков, создателей проектов и всех, кто интересуется технологиями.</p>
+        <div class="card-meta"><span>Дата: скоро</span><b>Подробнее →</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag blue">Образование</span>
+      </div>
+      <div class="card-body">
+        <h3>Startup Workshop</h3>
+        <p>Практическая встреча о том, как превратить идею в первый прототип.</p>
+        <div class="card-meta"><span>Дата: скоро</span><b>Подробнее →</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag orange">Конференция</span>
+      </div>
+      <div class="card-body">
+        <h3>Innovation Day</h3>
+        <p>Обсуждение инноваций, региональных проектов и новых возможностей.</p>
+        <div class="card-meta"><span>Дата: скоро</span><b>Подробнее →</b></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Будьте в курсе</div>
+      <h2>Последние новости</h2>
+    </div>
+    <a href="#contacts" class="section-link">Все новости →</a>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('photo/news/1.jpg')">
+        <span class="tag">Новости</span>
+      </div>
+      <div class="card-body">
+        <h3>Новые возможности для молодых команд</h3>
+        <p>Здесь будет короткое описание новости или важного объявления организации.</p>
+        <div class="card-meta"><span>05 ноября 2026</span><b>Читать →</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('photo/news/2.jpg')">
+        <span class="tag blue">Сообщество</span>
+      </div>
+      <div class="card-body">
+        <h3>Встреча участников экосистемы</h3>
+        <p>Здесь будет краткий анонс новости, достижения или прошедшего события.</p>
+        <div class="card-meta"><span>Дата публикации</span><b>Читать →</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image"
+        style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85')">
+        <span class="tag orange">Проекты</span>
+      </div>
+      <div class="card-body">
+        <h3>Идеи, которые меняют регион</h3>
+        <p>Здесь можно рассказывать о проектах, командах и результатах Aqmola Hub.</p>
+        <div class="card-meta"><span>Дата публикации</span><b>Читать →</b></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<div class="stats">
+
+  <div class="stat">
+    <div class="stat-icon">♧</div>
+    <div><strong>24</strong><small>Проектов</small></div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">♙</div>
+    <div><strong>186</strong><small>Участников</small></div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">✧</div>
+    <div><strong>12</strong><small>Мероприятий</small></div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">◎</div>
+    <div><strong>18</strong><small>Партнёров</small></div>
+  </div>
+
+</div>
+
+<!-- BANNER -->
+<section class="banner">
+
+  <div class="banner-image"></div>
+
+  <div class="banner-content">
+    <div class="eyebrow">Станьте частью сообщества</div>
+
+    <h2>Ваш следующий шаг начинается здесь.</h2>
+
+    <p>
+      Есть идея, проект или желание сотрудничать?
+      Давайте создавать новые возможности вместе.
+    </p>
+
+    <a href="#contacts" class="btn">Связаться с нами →</a>
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contacts">
+<div class="container">
+
+  <div class="footer-grid">
+
+    <div>
+      <a href="#home" class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="brand-name">Aqmola Hub</div>
+          <div class="brand-tag">Create. Connect. Innovate.</div>
+        </div>
+      </a>
+
+      <p style="margin-top:15px;max-width:240px">
+        Объединяем идеи, людей и технологии
+        для развития Акмолинской области.
+      </p>
+    </div>
+
+    <div>
+      <h4>Компания</h4>
+      <a href="#about">О нас</a>
+      <a href="#directions">Направления</a>
+      <a href="#news">Новости</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+
+    <div>
+      <h4>Возможности</h4>
+      <a href="#events">Мероприятия</a>
+      <a href="#directions">Программы</a>
+      <a href="#directions">Для стартапов</a>
+      <a href="#directions">Партнёрство</a>
+    </div>
+
+    <div>
+      <h4>Контакты</h4>
+      <p>Акмолинская область, Казахстан</p>
+      <p>Email: добавим позже</p>
+      <p>Instagram: добавим позже</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Aqmola Hub. Все права защищены.</span>
+    <span>Казахстан · Акмолинская область</span>
+  </div>
+
+</div>
+</footer>
+
+<script>
+const header = document.querySelector("header");
+const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark-theme", isDark);
+  themeToggle.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить темную тему");
+  themeToggle.setAttribute("title", isDark ? "Светлая тема" : "Темная тема");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+const savedTheme = localStorage.getItem("aqmola-theme");
+const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("dark-theme") ? "light" : "dark";
+  applyTheme(nextTheme);
+  localStorage.setItem("aqmola-theme", nextTheme);
+});
+
+const hubSections = [...document.querySelectorAll(".hub-section")];
+const featureLinks = [...document.querySelectorAll("[data-hub-section]")];
+
+function openHubSection(sectionId, updateHash = true) {
+  const target = document.getElementById(sectionId);
+  if (!target) return;
+  hubSections.forEach(section => section.classList.toggle("active", section.id === sectionId));
+  featureLinks.forEach(link => link.classList.toggle("active-feature", link.dataset.hubSection === sectionId));
+  if (updateHash) history.replaceState(null, "", `#${sectionId}`);
+  window.requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
+featureLinks.forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    openHubSection(link.dataset.hubSection);
+  });
+});
+
+function restoreHubSection() {
+  const sectionId = location.hash.slice(1);
+  if (["ideas", "community", "development", "socials"].includes(sectionId)) {
+    openHubSection(sectionId, false);
+  }
+}
+window.addEventListener("hashchange", restoreHubSection);
+restoreHubSection();
+
+const projects = [
+  { id: 1, title: "Smart Aqmola", status: "Поиск команды", description: "Единая карта возможностей и событий региона для жителей и гостей.", support: ["Команда", "Продвижение"], votes: 28 },
+  { id: 2, title: "Эко-сбор вторсырья", status: "Разработка", description: "Мобильный сервис для точек сортировки и программы эко-бонусов.", support: ["Финансирование", "Оборудование"], votes: 21 },
+  { id: 3, title: "Сельский медиацентр", status: "Идея", description: "Обучение местных жителей созданию полезного цифрового контента.", support: ["Консультация", "Команда"], votes: 16 },
+  { id: 4, title: "Aqmola Start Map", status: "Реализован", description: "Каталог стартапов, специалистов и организаций Акмолинской области.", support: ["Продвижение"], votes: 34 }
+];
+
+const projectList = document.getElementById("projectList");
+const projectStatusFilter = document.getElementById("projectStatusFilter");
+
+function renderProjects() {
+  const status = projectStatusFilter.value;
+  const visible = status === "all" ? projects : projects.filter(project => project.status === status);
+  projectList.innerHTML = visible.length ? visible.map(project => `
+    <article class="hub-card">
+      <span class="project-status">${project.status}</span>
+      <h3>${escapeHtml(project.title)}</h3>
+      <p>${escapeHtml(project.description)}</p>
+      <div class="support-list">${project.support.map(item => `<span>${escapeHtml(item)}</span>`).join("")}</div>
+      <div class="project-footer">
+        <span>Лучший проект месяца · ${project.votes} голосов</span>
+        <button type="button" class="vote-button" data-project-vote="${project.id}" aria-pressed="false">▲ Голосовать</button>
+      </div>
+    </article>
+  `).join("") : '<div class="hub-empty">Проектов с таким статусом пока нет.</div>';
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[character]));
+}
+
+projectStatusFilter.addEventListener("change", renderProjects);
+renderProjects();
+
+projectList.addEventListener("click", event => {
+  const button = event.target.closest("[data-project-vote]");
+  if (!button) return;
+  const project = projects.find(item => item.id === Number(button.dataset.projectVote));
+  if (!project) return;
+  const voted = button.classList.toggle("voted");
+  button.setAttribute("aria-pressed", String(voted));
+  project.votes += voted ? 1 : -1;
+  button.textContent = voted ? "▲ Голос учтён" : "▲ Голосовать";
+  renderProjects();
+});
+
+document.getElementById("showProjectForm").addEventListener("click", () => {
+  document.getElementById("projectForm").classList.remove("hidden");
+});
+document.getElementById("cancelProjectForm").addEventListener("click", () => {
+  document.getElementById("projectForm").classList.add("hidden");
+});
+document.getElementById("projectForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  projects.unshift({
+    id: Date.now(),
+    title: data.get("title"),
+    status: data.get("status"),
+    description: data.get("description"),
+    support: data.getAll("support").length ? data.getAll("support") : ["Консультация"],
+    votes: 0
+  });
+  event.currentTarget.reset();
+  event.currentTarget.classList.add("hidden");
+  projectStatusFilter.value = "all";
+  renderProjects();
+});
+
+const members = [
+  { name: "Айгерим Нурланова", initials: "АН", role: "Product Manager", skills: ["Продукт", "UX", "Стартапы"], location: "Кокшетау", looking: "Ищу команду" },
+  { name: "Дамир Сапаров", initials: "ДС", role: "Frontend-разработчик", skills: ["JavaScript", "UI", "Сайты"], location: "Степногорск", looking: "Ищу проект" },
+  { name: "Алина Жумабаева", initials: "АЖ", role: "Графический дизайнер", skills: ["Брендинг", "Figma", "Motion"], location: "Кокшетау", looking: "Ищу команду" },
+  { name: "Нурлан Аскаров", initials: "НА", role: "Маркетолог", skills: ["SMM", "PR", "Исследования"], location: "Щучинск", looking: "Ищу команду" },
+  { name: "Мария Ким", initials: "МК", role: "Специалист по экологии", skills: ["Экология", "Гранты", "Проекты"], location: "Акколь", looking: "Ищу команду" },
+  { name: "Ержан Бектуров", initials: "ЕБ", role: "Backend-разработчик", skills: ["Python", "API", "Базы данных"], location: "Кокшетау", looking: "Ищу команду" }
+];
+
+const memberList = document.getElementById("memberList");
+const communitySearch = document.getElementById("communitySearch");
+
+function renderMembers() {
+  const query = communitySearch.value.trim().toLowerCase();
+  const visible = members.filter(member =>
+    [member.name, member.role, member.location, ...member.skills, member.looking].join(" ").toLowerCase().includes(query)
+  );
+  memberList.innerHTML = visible.length ? visible.map(member => `
+    <article class="hub-card">
+      <div class="member-avatar">${member.initials}</div>
+      <h3>${escapeHtml(member.name)}</h3>
+      <p>${escapeHtml(member.role)} · ${escapeHtml(member.location)}</p>
+      <div class="skill-list">${member.skills.map(skill => `<span>${escapeHtml(skill)}</span>`).join("")}</div>
+      <div class="project-footer"><span>${escapeHtml(member.looking)}</span><button type="button" class="member-button" data-contact="${escapeHtml(member.name)}">Связаться</button></div>
+    </article>
+  `).join("") : '<div class="hub-empty">По вашему запросу участников не найдено.</div>';
+}
+communitySearch.addEventListener("input", renderMembers);
+renderMembers();
+
+memberList.addEventListener("click", event => {
+  const button = event.target.closest("[data-contact]");
+  if (!button) return;
+  button.textContent = "Запрос отправлен";
+  button.disabled = true;
+});
+
+document.getElementById("showTeamForm").addEventListener("click", () => {
+  document.getElementById("teamForm").classList.remove("hidden");
+});
+document.getElementById("cancelTeamForm").addEventListener("click", () => {
+  document.getElementById("teamForm").classList.add("hidden");
+});
+
+const teams = [
+  { name: "Eco Lab", description: "Ищем разработчика для цифровой карты экопунктов.", roles: "Frontend · UI-дизайн" },
+  { name: "Region Stories", description: "Создаём медиа-проект о людях Акмолинской области.", roles: "Журналист · видеограф" }
+];
+
+function renderTeams() {
+  const teamList = document.getElementById("teamList");
+  teamList.innerHTML = teams.map(team => `
+    <article class="hub-card">
+      <span class="hub-tag">Ищу команду</span>
+      <h3>${escapeHtml(team.name)}</h3>
+      <p>${escapeHtml(team.description)}</p>
+      <div class="support-list"><span>${escapeHtml(team.roles)}</span></div>
+      <div class="member-footer"><span>Набор открыт</span><button type="button" class="member-button" data-invite="${escapeHtml(team.name)}">Откликнуться</button></div>
+    </article>
+  `).join("");
+}
+renderTeams();
+
+document.getElementById("teamForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  teams.unshift({ name: data.get("teamName"), description: data.get("teamDescription"), roles: data.get("roles") });
+  event.currentTarget.reset();
+  event.currentTarget.classList.add("hidden");
+  renderTeams();
+});
+
+document.getElementById("teamList").addEventListener("click", event => {
+  const button = event.target.closest("[data-invite]");
+  if (!button) return;
+  button.textContent = "Отклик отправлен";
+  button.disabled = true;
+});
+
+document.querySelectorAll(".development-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".development-tab").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".development-panel").forEach(panel => panel.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.developmentPanel).classList.add("active");
+  });
+});
+
+document.querySelectorAll(".development-panel .member-button").forEach(button => {
+  button.addEventListener("click", () => {
+    button.textContent = "Заявка отправлена";
+    button.disabled = true;
+  });
+});
+
+const sections = navLinks
+  .map(link => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean)
+  .sort((first, second) =>
+    first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+  );
+
+function updateActiveNavigation() {
+  const activationPoint = header.offsetHeight + 1;
+  let activeSection = sections[0];
+
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= activationPoint) {
+      activeSection = section;
+    }
+  }
+
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    activeSection = sections[sections.length - 1];
+  }
+
+  for (const link of navLinks) {
+    const isActive = link.hash === `#${activeSection.id}`;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
+let navigationUpdateScheduled = false;
+let lastScrollY = window.scrollY;
+window.addEventListener("scroll", () => {
+  if (!navigationUpdateScheduled) {
+    navigationUpdateScheduled = true;
+    window.requestAnimationFrame(() => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY <= 120 || currentScrollY < lastScrollY) {
+        header.classList.remove("header-hidden");
+      } else if (currentScrollY > lastScrollY) {
+        header.classList.add("header-hidden");
+      }
+      lastScrollY = currentScrollY;
+      updateActiveNavigation();
+      navigationUpdateScheduled = false;
+    });
+  }
+}, { passive: true });
+window.addEventListener("resize", updateActiveNavigation);
+window.addEventListener("hashchange", updateActiveNavigation);
+updateActiveNavigation();
+</script>
+
+
+<!-- AUTH MODALS -->
+<div class="auth-modal-backdrop" id="authModalBackdrop">
+  <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <button type="button" class="auth-close" id="authCloseButton" aria-label="Закрыть">×</button>
+
+    <div id="authLoginView" class="auth-hidden">
+      <h2 id="authModalTitle">С возвращением!</h2>
+      <p class="auth-subtitle">Войдите в свой аккаунт Aqmola Hub.</p>
+      <form class="auth-form" id="loginForm">
+        <label>Email<input type="email" id="loginEmail" autocomplete="email" required></label>
+        <label>Пароль<input type="password" id="loginPassword" autocomplete="current-password" required minlength="6"></label>
+        <button class="auth-submit" type="submit">Войти</button>
+      </form>
+      <div class="auth-message" id="loginMessage" role="status"></div>
+      <div class="auth-switch">Ещё нет аккаунта? <button type="button" id="goRegisterButton">Зарегистрироваться</button></div>
+    </div>
+
+    <div id="authRegisterView" class="auth-hidden">
+      <h2 id="authModalTitleRegister">Присоединяйтесь к нам</h2>
+      <p class="auth-subtitle">Создайте аккаунт и станьте частью сообщества Aqmola Hub.</p>
+      <form class="auth-form" id="registerForm">
+        <label>Имя и фамилия<input type="text" id="registerName" autocomplete="name" required maxlength="80"></label>
+        <label>Email<input type="email" id="registerEmail" autocomplete="email" required></label>
+        <label>Пароль<input type="password" id="registerPassword" autocomplete="new-password" required minlength="6"></label>
+        <label>Фотография профиля (необязательно)<input type="file" id="registerAvatar" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="auth-submit" type="submit">Создать аккаунт</button>
+      </form>
+      <div class="auth-message" id="registerMessage" role="status"></div>
+      <div class="auth-switch">Уже есть аккаунт? <button type="button" id="goLoginButton">Войти</button></div>
+    </div>
+
+    <div id="authProfileView" class="auth-hidden">
+      <h2>Мой профиль</h2>
+      <p class="auth-subtitle">Информация вашего аккаунта Aqmola Hub.</p>
+      <img class="auth-profile-photo" id="profileModalAvatar" alt="Фото профиля">
+      <div class="auth-profile-name" id="profileModalName"></div>
+      <div class="auth-profile-email" id="profileModalEmail"></div>
+      <div class="auth-profile-details">
+        <div><span>Имя:</span> <strong id="profileDetailName"></strong></div>
+        <div><span>Email:</span> <strong id="profileDetailEmail"></strong></div>
+        <div><span>О себе:</span> <strong id="profileDetailBio">Не заполнено</strong></div>
+        <div><span>Интересы:</span> <strong id="profileDetailInterests">Не указаны</strong></div>
+        <div><span>Навыки:</span> <strong id="profileDetailSkills">Не указаны</strong></div>
+        <div><span>В сообществе с:</span> <strong id="profileDetailDate"></strong></div>
+      </div>
+      <button type="button" class="auth-submit" id="profileEditFromModal" style="width:100%">Редактировать профиль</button>
+    </div>
+
+    <div id="authEditView" class="auth-hidden">
+      <h2>Редактировать профиль</h2>
+      <p class="auth-subtitle">Обновите информацию, которую видите в своём аккаунте.</p>
+      <form class="auth-form" id="editProfileForm">
+        <label>Имя и фамилия<input type="text" id="editName" required maxlength="80"></label>
+        <label>О себе<textarea id="editBio" maxlength="300" placeholder="Расскажите немного о себе"></textarea></label>
+        <label>Интересы<textarea id="editInterests" maxlength="500" placeholder="Например: технологии, дизайн, экология"></textarea></label>
+        <label>Навыки<textarea id="editSkills" maxlength="500" placeholder="Например: JavaScript, проектный менеджмент"></textarea></label>
+        <label>Ссылка на фотографию<input type="url" id="editAvatarUrl" maxlength="500" placeholder="https://..."></label>
+        <label>Новая фотография<input type="file" id="editAvatar" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="auth-submit" type="submit">Сохранить изменения</button>
+      </form>
+      <div class="auth-message" id="editMessage" role="status"></div>
+      <div class="auth-switch"><button type="button" id="backToProfileButton">Вернуться в профиль</button></div>
+    </div>
+  </section>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+<script>
+const supabaseClient = window.aqmolaSupabase;
+
+const authEls = {
+  guest: document.getElementById("authGuestButtons"),
+  avatarButton: document.getElementById("profileAvatarButton"),
+  avatar: document.getElementById("headerAvatar"),
+  menu: document.getElementById("profileMenu"),
+  menuAvatar: document.getElementById("menuAvatar"),
+  menuName: document.getElementById("menuName"),
+  menuEmail: document.getElementById("menuEmail"),
+  menuBio: document.getElementById("menuBio"),
+  backdrop: document.getElementById("authModalBackdrop"),
+  login: document.getElementById("authLoginView"),
+  register: document.getElementById("authRegisterView"),
+  profile: document.getElementById("authProfileView"),
+  edit: document.getElementById("authEditView")
+};
+
+let currentUser = null;
+let currentProfile = null;
+const DEFAULT_AVATAR = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#e9f6ef"/><circle cx="50" cy="38" r="18" fill="#269f67"/><path d="M17 95c3-22 16-33 33-33s30 11 33 33" fill="#269f67"/></svg>'
+);
+
+function showAuthMessage(id, message, isError = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("error", isError);
+}
+function authErrorMessage(error, fallback) {
+  const message = error?.message || "";
+  if (/invalid login credentials/i.test(message)) return "Неверная почта или пароль.";
+  if (/email not confirmed/i.test(message)) return "Сначала подтвердите адрес электронной почты.";
+  if (/user already registered/i.test(message)) return "Аккаунт с таким адресом уже существует.";
+  if (/bucket not found/i.test(message)) return "Хранилище фотографий avatars не настроено в Supabase.";
+  if (/row.level security|permission denied/i.test(message)) {
+    return "Недостаточно прав для этой операции. Проверьте политики доступа (RLS) в Supabase.";
+  }
+  return message || fallback;
+}
+function profileListValue(value) {
+  return Array.isArray(value) ? value.join(", ") : (value || "");
+}
+function openAuthModal(view) {
+  Object.values(authEls).filter(el => el && el.classList).forEach(el => {
+    if ([authEls.login, authEls.register, authEls.profile, authEls.edit].includes(el)) {
+      el.classList.add("auth-hidden");
+    }
+  });
+  authEls[view].classList.remove("auth-hidden");
+  authEls.backdrop.classList.add("open");
+  authEls.menu.classList.remove("open");
+}
+function closeAuthModal() {
+  authEls.backdrop.classList.remove("open");
+}
+function setProfileUI(user, profile) {
+  currentUser = user || null;
+  currentProfile = profile || null;
+  const signedIn = Boolean(user);
+  authEls.guest.classList.toggle("auth-hidden", signedIn);
+  authEls.avatarButton.classList.toggle("auth-hidden", !signedIn);
+  if (!signedIn) {
+    authEls.menu.classList.remove("open");
+    return;
+  }
+  const name = profile?.full_name || user.user_metadata?.full_name || "Участник Aqmola Hub";
+  const avatar = profile?.avatar_url || DEFAULT_AVATAR;
+  authEls.avatar.src = avatar;
+  authEls.menuAvatar.src = avatar;
+  authEls.menuName.textContent = name;
+  authEls.menuEmail.textContent = user.email || "";
+  authEls.menuBio.textContent = profile?.bio || "Участник сообщества Aqmola Hub";
+}
+async function loadProfile(user) {
+  if (!supabaseClient || !user) return;
+  const columns = "id, full_name, bio, avatar_url, interests, skills, created_at";
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select(columns)
+    .eq("id", user.id)
+    .maybeSingle();
+  if (error) throw error;
+  if (data) {
+    setProfileUI(user, data);
+    return data;
+  }
+
+  const { data: createdProfile, error: createError } = await supabaseClient
+    .from("profiles")
+    .upsert({ id: user.id, full_name: user.user_metadata?.full_name || "" })
+    .select(columns)
+    .single();
+  if (createError) throw createError;
+  setProfileUI(user, createdProfile);
+  return createdProfile;
+}
+async function uploadAvatar(file, userId) {
+  if (!file) return currentProfile?.avatar_url || null;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    throw new Error("Выберите изображение JPG, PNG или WEBP.");
+  }
+  if (file.size > 3 * 1024 * 1024) {
+    throw new Error("Размер фотографии не должен превышать 3 МБ.");
+  }
+  const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${userId}/${Date.now()}.${extension}`;
+  const { error: uploadError } = await supabaseClient.storage
+    .from("avatars").upload(path, file, { upsert: true, contentType: file.type });
+  if (uploadError) throw uploadError;
+  const { data } = supabaseClient.storage.from("avatars").getPublicUrl(path);
+  return data.publicUrl;
+}
+function showProfileDetails() {
+  if (!currentUser) return;
+  const p = currentProfile || {};
+  const name = p.full_name || currentUser.user_metadata?.full_name || "Участник Aqmola Hub";
+  document.getElementById("profileModalAvatar").src = p.avatar_url || DEFAULT_AVATAR;
+  document.getElementById("profileModalName").textContent = name;
+  document.getElementById("profileModalEmail").textContent = currentUser.email || "";
+  document.getElementById("profileDetailName").textContent = name;
+  document.getElementById("profileDetailEmail").textContent = currentUser.email || "";
+  document.getElementById("profileDetailBio").textContent = p.bio || "Не заполнено";
+  document.getElementById("profileDetailInterests").textContent = profileListValue(p.interests) || "Не указаны";
+  document.getElementById("profileDetailSkills").textContent = profileListValue(p.skills) || "Не указаны";
+  document.getElementById("profileDetailDate").textContent = p.created_at
+    ? new Date(p.created_at).toLocaleDateString("ru-RU") : "—";
+  openAuthModal("profile");
+}
+function showEditProfile() {
+  if (!currentUser) return;
+  document.getElementById("editName").value = currentProfile?.full_name || currentUser.user_metadata?.full_name || "";
+  document.getElementById("editBio").value = currentProfile?.bio || "";
+  document.getElementById("editInterests").value = profileListValue(currentProfile?.interests);
+  document.getElementById("editSkills").value = profileListValue(currentProfile?.skills);
+  const avatarUrl = currentProfile?.avatar_url || "";
+  document.getElementById("editAvatarUrl").value = /^https?:\/\//i.test(avatarUrl) ? avatarUrl : "";
+  showAuthMessage("editMessage", "");
+  openAuthModal("edit");
+}
+
+document.getElementById("joinButton").addEventListener("click", () => {
+  if (!supabaseClient) return alert("Не удалось подключиться к Supabase. Обновите страницу или проверьте подключение к интернету.");
+  showAuthMessage("registerMessage", "");
+  openAuthModal("register");
+});
+document.getElementById("loginButton").addEventListener("click", () => {
+  if (!supabaseClient) return alert("Не удалось подключиться к Supabase. Обновите страницу или проверьте подключение к интернету.");
+  showAuthMessage("loginMessage", "");
+  openAuthModal("login");
+});
+document.getElementById("goRegisterButton").addEventListener("click", () => openAuthModal("register"));
+document.getElementById("goLoginButton").addEventListener("click", () => openAuthModal("login"));
+document.getElementById("authCloseButton").addEventListener("click", closeAuthModal);
+authEls.backdrop.addEventListener("click", e => { if (e.target === authEls.backdrop) closeAuthModal(); });
+document.getElementById("profileAvatarButton").addEventListener("click", () => authEls.menu.classList.toggle("open"));
+document.getElementById("openProfileButton").addEventListener("click", showProfileDetails);
+document.getElementById("editProfileButton").addEventListener("click", showEditProfile);
+document.getElementById("profileEditFromModal").addEventListener("click", showEditProfile);
+document.getElementById("backToProfileButton").addEventListener("click", showProfileDetails);
+document.addEventListener("click", e => {
+  if (!e.target.closest("#authArea")) authEls.menu.classList.remove("open");
+});
+
+document.getElementById("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!supabaseClient) return;
+  const submit = e.currentTarget.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  showAuthMessage("registerMessage", "Создаём аккаунт...");
+  try {
+    const fullName = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const avatarFile = document.getElementById("registerAvatar").files[0];
+    const { data, error } = await supabaseClient.auth.signUp({
+      email, password, options: { data: { full_name: fullName } }
+    });
+    if (error) throw error;
+    if (data.user && data.session) {
+      setProfileUI(data.user, null);
+      let avatarUrl = null;
+      if (avatarFile) avatarUrl = await uploadAvatar(avatarFile, data.user.id);
+      const { error: profileError } = await supabaseClient.from("profiles").upsert({
+        id: data.user.id, full_name: fullName, avatar_url: avatarUrl
+      });
+      if (profileError) throw profileError;
+      await loadProfile(data.user);
+      closeAuthModal();
+      e.currentTarget.reset();
+    } else {
+      showAuthMessage("registerMessage", "Аккаунт создан. Подтвердите email и войдите — профиль создастся при первом входе.");
+    }
+  } catch (error) {
+    showAuthMessage("registerMessage", authErrorMessage(error, "Не удалось создать аккаунт."), true);
+  } finally { submit.disabled = false; }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!supabaseClient) return;
+  const submit = e.currentTarget.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  showAuthMessage("loginMessage", "Выполняется вход...");
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    setProfileUI(data.user, null);
+    await loadProfile(data.user);
+    closeAuthModal();
+    e.currentTarget.reset();
+  } catch (error) {
+    showAuthMessage("loginMessage", authErrorMessage(error, "Не удалось войти."), true);
+  } finally { submit.disabled = false; }
+});
+
+document.getElementById("editProfileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!supabaseClient || !currentUser) return;
+  const submit = e.currentTarget.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  showAuthMessage("editMessage", "Сохраняем изменения...");
+  try {
+    const fullName = document.getElementById("editName").value.trim();
+    const bio = document.getElementById("editBio").value.trim();
+    const interests = document.getElementById("editInterests").value.trim();
+    const skills = document.getElementById("editSkills").value.trim();
+    const file = document.getElementById("editAvatar").files[0];
+    const enteredAvatarUrl = document.getElementById("editAvatarUrl").value.trim();
+    if (enteredAvatarUrl && !/^https:\/\//i.test(enteredAvatarUrl)) {
+      throw new Error("Ссылка на фотографию должна начинаться с https://.");
+    }
+    const avatarUrl = file
+      ? await uploadAvatar(file, currentUser.id)
+      : (enteredAvatarUrl || currentProfile?.avatar_url || null);
+    const { error } = await supabaseClient.from("profiles").upsert({
+      id: currentUser.id, full_name: fullName, bio, avatar_url: avatarUrl, interests, skills
+    });
+    if (error) throw error;
+    await loadProfile(currentUser);
+    showProfileDetails();
+  } catch (error) {
+    showAuthMessage("editMessage", authErrorMessage(error, "Не удалось сохранить профиль."), true);
+  } finally { submit.disabled = false; }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  if (!supabaseClient) return;
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+    setProfileUI(null, null);
+    closeAuthModal();
+  } catch (error) {
+    alert(authErrorMessage(error, "Не удалось выйти из аккаунта."));
+  }
+});
+
+(async function initAqmolaAuth() {
+  if (!supabaseClient) {
+    console.error("Aqmola Hub: Supabase не инициализирован.");
+    return;
+  }
+  try {
+    const { data: { session }, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (session?.user) {
+      setProfileUI(session.user, null);
+      await loadProfile(session.user);
+    }
+    supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
+      window.setTimeout(() => {
+        if (!sessionNow?.user) {
+          setProfileUI(null, null);
+        } else if (currentUser?.id !== sessionNow.user.id) {
+          loadProfile(sessionNow.user).catch(error => {
+            setProfileUI(sessionNow.user, null);
+            alert(authErrorMessage(error, "Не удалось загрузить профиль."));
+          });
+        }
+      }, 0);
+    });
+  } catch (error) {
+    console.error("Не удалось инициализировать авторизацию:", error);
+    alert(authErrorMessage(error, "Не удалось проверить состояние аккаунта."));
+  }
+})();
+</script>
+
+</body>
+</html>
