@@ -1193,9 +1193,10 @@ footer a:hover {
 .auth-avatar-button { border:0;background:transparent;padding:0;display:flex;align-items:center;cursor:pointer; }
 .auth-menu {
   position:absolute;right:0;top:56px;width:285px;background:var(--white);border:1px solid var(--border);
-  border-radius:16px;box-shadow:var(--shadow);padding:18px;z-index:1200;display:none;
+  border-radius:16px;box-shadow:var(--shadow);padding:18px;z-index:1200;display:block;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
 }
-.auth-menu.open { display:block; }
+.auth-menu.open { opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1); }
 .auth-menu-head { display:flex;align-items:center;gap:12px;margin-bottom:14px; }
 .auth-menu-head img { width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e9f6ef; }
 .auth-menu-head strong { display:block;font-size:14px; }
@@ -1207,15 +1208,50 @@ footer a:hover {
 }
 .auth-menu-actions button:first-child,.auth-submit {background:var(--green);color:#fff;}
 .auth-menu-actions button:last-child,.auth-secondary {background:#f2f4f2;color:var(--black);}
+.auth-menu::before {content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:linear-gradient(120deg,rgba(38,159,103,.7),transparent 38%,rgba(118,94,255,.45),transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.65;animation:profileGlow 5s ease-in-out infinite;}
+.auth-menu > * {position:relative;z-index:1;}
+.auth-menu-head {position:relative;}
+.auth-menu-head img {box-shadow:0 0 0 3px rgba(38,159,103,.14),0 0 22px rgba(38,159,103,.24);animation:avatarFloat 4s ease-in-out infinite;}
+.auth-menu-head::after {content:"";position:absolute;left:37px;top:35px;width:10px;height:10px;border-radius:50%;background:#2bd576;border:2px solid var(--white);box-shadow:0 0 0 3px rgba(43,213,118,.18);}
+.profile-status {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px;color:var(--gray);font-size:12px;}
+.profile-status-list {display:flex;gap:10px;flex-wrap:wrap;}
+.profile-status-option {border:0;background:transparent;color:var(--gray);padding:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:5px;}
+.profile-status-option::before {content:"";width:9px;height:9px;border-radius:50%;background:#858992;}
+.profile-status-option[data-status="online"]::before {background:#2bd576;}
+.profile-status-option[data-status="dnd"]::before {background:#ff4059;}
+.profile-status-option.active {color:var(--black);font-weight:800;}
+.profile-status-option.active::before {box-shadow:0 0 0 3px rgba(43,213,118,.14);}
+.profile-theme {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12px;color:var(--gray);}
+.profile-theme-buttons {display:flex;gap:4px;background:#f2f4f2;border-radius:10px;padding:3px;}
+.profile-theme-button {border:0;background:transparent;border-radius:8px;padding:6px 9px;color:var(--gray);cursor:pointer;font-size:14px;line-height:1;}
+.profile-theme-button.active {background:var(--white);color:var(--black);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.profile-settings-toggle {width:100%;margin-top:10px!important;text-align:left!important;background:transparent!important;color:var(--black)!important;border:1px solid var(--border)!important;}
+.profile-settings-toggle::after {content:"⌄";float:right;color:var(--gray);transition:transform .2s ease;}
+.profile-settings-toggle.open::after {transform:rotate(180deg);}
+.profile-settings {display:none;padding:10px 2px 2px;animation:settingsIn .2s ease both;}
+.profile-settings.open {display:block;}
+.profile-setting-row {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:12px;color:var(--gray);}
+.profile-setting-row input {accent-color:var(--green);}
+@keyframes profileGlow {0%,100%{opacity:.45;transform:rotate(0deg)}50%{opacity:.9;transform:rotate(4deg)}}
+@keyframes avatarFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes settingsIn {from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+body.profile-motion-off .auth-menu::before,body.profile-motion-off .auth-menu-head img {animation:none;}
+body.dark-theme .profile-theme-buttons {background:#292a2f;}
+body.dark-theme .profile-theme-button.active {background:#474850;color:#fff;}
+body.dark-theme .profile-status-option.active,.dark-theme .profile-setting-row {color:#fff;}
+@media (prefers-reduced-motion: reduce) { .auth-menu::before,.auth-menu-head img {animation:none;} .profile-settings {animation:none;} }
 .auth-modal-backdrop {
-  position:fixed;inset:0;background:rgba(15,20,17,.52);display:none;align-items:center;justify-content:center;
+  position:fixed;inset:0;background:rgba(15,20,17,.52);display:flex;opacity:0;visibility:hidden;pointer-events:none;align-items:center;justify-content:center;
+  transition:opacity .22s ease,visibility .22s ease;
   padding:18px;z-index:3000;
 }
-.auth-modal-backdrop.open {display:flex;}
+.auth-modal-backdrop.open {opacity:1;visibility:visible;pointer-events:auto;}
 .auth-modal {
   width:min(440px,100%);max-height:90vh;overflow:auto;background:var(--white);border-radius:20px;
-  padding:26px;box-shadow:0 20px 70px rgba(0,0,0,.2);position:relative;
+  padding:26px;box-shadow:0 20px 70px rgba(0,0,0,.2);position:relative;transform:translateY(12px) scale(.98);opacity:0;
+  transition:transform .24s ease,opacity .24s ease;
 }
+.auth-modal-backdrop.open .auth-modal {transform:translateY(0) scale(1);opacity:1;}
 .auth-modal h2 {font:800 24px Manrope;margin-bottom:7px;}
 .auth-modal .auth-subtitle {font-size:12px;color:var(--gray);margin-bottom:20px;line-height:1.5;}
 .auth-close {
@@ -1300,6 +1336,27 @@ footer a:hover {
         <div><strong id="menuName">Пользователь</strong><small id="menuEmail"></small></div>
       </div>
       <p id="menuBio">Участник сообщества Aqmola Hub</p>
+      <div class="profile-status" aria-label="Profile status">
+        <span>Status</span>
+        <div class="profile-status-list">
+          <button type="button" class="profile-status-option active" data-status="online">Online</button>
+          <button type="button" class="profile-status-option" data-status="away">Away</button>
+          <button type="button" class="profile-status-option" data-status="dnd">DND</button>
+        </div>
+      </div>
+      <div class="profile-theme">
+        <span>Theme</span>
+        <div class="profile-theme-buttons">
+          <button type="button" class="profile-theme-button" data-profile-theme="light" aria-label="Light theme">☼</button>
+          <button type="button" class="profile-theme-button" data-profile-theme="dark" aria-label="Dark theme">☾</button>
+          <button type="button" class="profile-theme-button" data-profile-theme="system" aria-label="System theme">▣</button>
+        </div>
+      </div>
+      <button type="button" class="profile-settings-toggle" id="profileSettingsButton">⚙ Settings</button>
+      <div class="profile-settings" id="profileSettingsPanel">
+        <label class="profile-setting-row"><span>Animate profile</span><input type="checkbox" id="profileMotionToggle" checked></label>
+        <label class="profile-setting-row"><span>Close menu after action</span><input type="checkbox" id="profileCloseToggle" checked></label>
+      </div>
       <div class="auth-menu-actions">
         <button type="button" id="openProfileButton">Мой профиль</button>
         <button type="button" id="editProfileButton">Редактировать профиль</button>
@@ -1791,7 +1848,7 @@ const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
-  const isDark = theme === "dark";
+  const isDark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.body.classList.toggle("dark-theme", isDark);
   themeToggle.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить темную тему");
   themeToggle.setAttribute("title", isDark ? "Светлая тема" : "Темная тема");
@@ -2240,6 +2297,16 @@ async function uploadAvatar(file, userId) {
     .from("avatars").upload(path, file, { upsert: true, contentType: file.type });
   if (uploadError) throw uploadError;
   const { data } = supabaseClient.storage.from("avatars").getPublicUrl(path);
+
+  const previousUrl = currentProfile?.avatar_url || "";
+  const marker = "/storage/v1/object/public/avatars/";
+  if (previousUrl.includes(marker)) {
+    const previousPath = decodeURIComponent(previousUrl.split(marker)[1]);
+    if (previousPath && previousPath !== path) {
+      await supabaseClient.storage.from("avatars").remove([previousPath]);
+    }
+  }
+
   return data.publicUrl;
 }
 function showProfileDetails() {
@@ -2285,6 +2352,55 @@ document.getElementById("goLoginButton").addEventListener("click", () => openAut
 document.getElementById("authCloseButton").addEventListener("click", closeAuthModal);
 authEls.backdrop.addEventListener("click", e => { if (e.target === authEls.backdrop) closeAuthModal(); });
 document.getElementById("profileAvatarButton").addEventListener("click", () => authEls.menu.classList.toggle("open"));
+const profileSettingsButton = document.getElementById("profileSettingsButton");
+const profileSettingsPanel = document.getElementById("profileSettingsPanel");
+const profileMotionToggle = document.getElementById("profileMotionToggle");
+const profileCloseToggle = document.getElementById("profileCloseToggle");
+const profileThemeButtons = [...document.querySelectorAll("[data-profile-theme]")];
+const profileStatusButtons = [...document.querySelectorAll("[data-status]")];
+
+function updateProfileThemeButtons() {
+  const theme = localStorage.getItem("aqmola-theme") || "system";
+  profileThemeButtons.forEach(button => {
+    button.classList.toggle("active", button.dataset.profileTheme === theme);
+  });
+}
+function closeProfileMenuAfterAction() {
+  if (localStorage.getItem("aqmola-close-menu") !== "off") {
+    authEls.menu.classList.remove("open");
+  }
+}
+
+profileSettingsButton.addEventListener("click", () => {
+  profileSettingsButton.classList.toggle("open");
+  profileSettingsPanel.classList.toggle("open");
+});
+profileThemeButtons.forEach(button => button.addEventListener("click", () => {
+  const theme = button.dataset.profileTheme;
+  applyTheme(theme === "system" ? "system" : theme);
+  localStorage.setItem("aqmola-theme", theme);
+  updateProfileThemeButtons();
+  closeProfileMenuAfterAction();
+}));
+profileStatusButtons.forEach(button => button.addEventListener("click", () => {
+  profileStatusButtons.forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  localStorage.setItem("aqmola-status", button.dataset.status);
+  closeProfileMenuAfterAction();
+}));
+profileMotionToggle.checked = localStorage.getItem("aqmola-motion") !== "off";
+document.body.classList.toggle("profile-motion-off", !profileMotionToggle.checked);
+profileMotionToggle.addEventListener("change", () => {
+  document.body.classList.toggle("profile-motion-off", !profileMotionToggle.checked);
+  localStorage.setItem("aqmola-motion", profileMotionToggle.checked ? "on" : "off");
+});
+profileCloseToggle.checked = localStorage.getItem("aqmola-close-menu") !== "off";
+profileCloseToggle.addEventListener("change", () => {
+  localStorage.setItem("aqmola-close-menu", profileCloseToggle.checked ? "on" : "off");
+});
+const savedProfileStatus = localStorage.getItem("aqmola-status") || "online";
+profileStatusButtons.forEach(button => button.classList.toggle("active", button.dataset.status === savedProfileStatus));
+updateProfileThemeButtons();
 document.getElementById("openProfileButton").addEventListener("click", showProfileDetails);
 document.getElementById("editProfileButton").addEventListener("click", showEditProfile);
 document.getElementById("profileEditFromModal").addEventListener("click", showEditProfile);
@@ -2418,6 +2534,19 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
     alert(authErrorMessage(error, "Не удалось проверить состояние аккаунта."));
   }
 })();
+</script>
+
+<script>
+const primaryNav = document.querySelector("header nav");
+if (primaryNav) {
+  primaryNav.innerHTML = [
+    ['\u0413\u043b\u0430\u0432\u043d\u0430\u044f', './sushki.html'],
+    ['\u041c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u044f', './events.html'],
+    ['\u041d\u043e\u0432\u043e\u0441\u0442\u0438', './news.html'],
+    ['\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b', './contacts.html'],
+    ['Hub Market', './hub-market.html']
+  ].map(([label, href]) => `<a href="${href}">${label}</a>`).join('');
+}
 </script>
 
 </body>
