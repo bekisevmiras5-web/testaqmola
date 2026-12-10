@@ -1,0 +1,14 @@
+html { scroll-behavior: smooth; }
+@view-transition { navigation: auto; }
+body { opacity: 1; transition: opacity .16s ease,filter .16s ease; }
+html.is-leaving body { opacity: .58; filter: blur(1px); }
+::view-transition-old(root) { animation: route-fade-out .12s ease both; }
+::view-transition-new(root) { animation: route-fade-in .22s ease both; }
+@keyframes route-fade-out { to { opacity: 0; transform: translateY(3px); } }
+@keyframes route-fade-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { transition: none; }
+  html.is-leaving body { opacity: 1; filter: none; }
+  ::view-transition-old(root),::view-transition-new(root) { animation: none; }
+}
