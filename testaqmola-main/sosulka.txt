@@ -1,0 +1,15 @@
+Aqmola Hub — отдельные страницы навигации
+
+Порядок верхнего меню:
+1. Главная
+2. Мероприятия
+3. Новости
+4. Контакты
+5. Hub Market
+
+Страницы:
+- sushki.html — главная
+- events.html — мероприятия
+- news.html — новости
+- contacts.html — контакты
+- hub-market.html — Hub Market

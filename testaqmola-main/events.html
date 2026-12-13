@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5"><meta name="description" content="Мероприятия Aqmola Hub: афиша, подробности, регистрация и события сообщества.">
+  <title>Мероприятия — Aqmola Hub</title>
+  <script>(()=>{try{const saved=localStorage.getItem("aqmola-theme"),preferred=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved==="dark"||saved==="light"?saved:preferred;}catch{document.documentElement.dataset.theme="light";}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./hub-pages.css"><link rel="stylesheet" href="./event-directory.css"><link rel="stylesheet" href="./page-transitions.css">
+</head>
+<body><div class="page-shell">
+  <header class="page-header">
+    <a class="brand" href="./sushki.html" aria-label="Aqmola Hub — главная"><span class="logo" aria-hidden="true"></span><span><span class="brand-name">Aqmola Hub</span><small class="brand-tag">Create. Connect. Innovate.</small></span></a>
+    <nav class="top-nav" aria-label="Основная навигация"><a href="./sushki.html">Главная</a><a class="active" aria-current="page" href="./events.html">Мероприятия</a><a href="./news.html">Новости</a><a href="./contacts.html">Контакты</a><a href="./hub-market.html">Hub Market</a></nav>
+    <div class="header-actions"><button class="account-link" id="eventAccountButton" type="button">Войти</button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Сменить тему"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button></div>
+  </header>
+  <main>
+    <section class="page-hero event-page-hero"><p class="eyebrow">Aqmola Hub / афиша</p><h1>Люди встречаются,<br><span>идеи растут.</span></h1><p class="lead">Встречи предпринимателей, практические воркшопы, стартап-питчи и технологии для Акмолинской области.</p></section>
+    <div class="section-title event-list-title"><div><h2>Мероприятия Aqmola Hub</h2><p>Откройте карточку, чтобы узнать программу и записаться.</p></div><span class="event-count" id="eventCount" aria-live="polite">Загружаем афишу…</span></div>
+    <div class="event-toolbar"><div class="event-filters" role="group" aria-label="Мои мероприятия"><button class="event-filter" type="button" data-status-filter="all" aria-pressed="true">Все</button><button class="event-filter" type="button" data-status-filter="upcoming" aria-pressed="false">Скоро</button><button class="event-filter" type="button" data-status-filter="mine" aria-pressed="false">Мои записи</button><button class="event-filter" type="button" data-status-filter="created" aria-pressed="false">Мои мероприятия</button></div><button class="button create-event-open" id="openCreateEvent" type="button">＋ Добавить мероприятие</button></div>
+    <p class="event-list-notice" id="eventListNotice" role="status" aria-live="polite"></p>
+    <div class="event-directory">
+      <div class="event-results-column"><section id="eventCards" class="event-months" aria-label="Мероприятия Aqmola Hub"></section><p class="empty-events" id="eventEmpty" hidden>По выбранным параметрам мероприятий нет. Измените фильтры и попробуйте ещё раз.</p></div>
+      <aside class="event-sidebar" aria-label="Фильтры мероприятий">
+        <div class="event-sidebar-heading"><div><span class="eyebrow">Афиша</span><h2>Фильтры</h2></div><button class="filter-reset-icon" id="resetEventFiltersTop" type="button" aria-label="Сбросить фильтры" title="Сбросить фильтры">↺</button></div>
+        <label class="filter-field"><span>Поиск</span><input class="event-search" id="eventSearch" type="search" placeholder="Тема или слово" autocomplete="off"></label>
+        <label class="filter-field"><span>Регион</span><select id="filterRegion"><option value="all">Все регионы</option></select></label>
+        <label class="filter-field"><span>Сфера</span><select id="filterCategory"><option value="all">Все направления</option></select></label>
+        <fieldset class="filter-field filter-format"><legend>Формат</legend><div class="filter-pills" role="group" aria-label="Формат мероприятия"><button class="filter-pill is-active" type="button" data-format-filter="all" aria-pressed="true">Все</button><button class="filter-pill" type="button" data-format-filter="online" aria-pressed="false">Онлайн</button><button class="filter-pill" type="button" data-format-filter="offline" aria-pressed="false">Офлайн</button><button class="filter-pill" type="button" data-format-filter="hybrid" aria-pressed="false">Гибридный</button></div></fieldset>
+        <div class="filter-field filter-dates"><span>Даты проведения</span><label><span class="visually-hidden">С</span><input type="date" id="filterDateFrom" aria-label="Дата начала поиска"></label><label><span class="visually-hidden">По</span><input type="date" id="filterDateTo" aria-label="Дата окончания поиска"></label></div>
+        <fieldset class="filter-field filter-extra"><legend>Дополнительно</legend><label class="filter-toggle"><span>AI Month</span><input type="checkbox" id="filterAiMonth"><i aria-hidden="true"></i></label><label class="filter-toggle"><span>На площадке Aqmola Hub</span><input type="checkbox" id="filterAtHub"><i aria-hidden="true"></i></label><label class="filter-toggle"><span>Есть призовой фонд</span><input type="checkbox" id="filterHasPrize"><i aria-hidden="true"></i></label></fieldset>
+        <div class="filter-actions"><button class="button secondary" id="resetEventFilters" type="button">Сбросить</button><button class="button" id="applyEventFilters" type="button">Применить</button></div>
+      </aside>
+    </div>
+    <p class="event-source">В афише — события Aqmola Hub и его сообщества. Для публикации собственного мероприятия войдите в аккаунт и добавьте обязательную обложку.</p>
+  </main>
+  <footer class="page-footer"><a class="footer-brand" href="./sushki.html"><span class="logo" aria-hidden="true"></span><span>Aqmola Hub</span></a><span>© 2026 Aqmola Hub · Акмолинская область</span><a href="./contacts.html">Связаться с командой</a></footer>
+</div>
+
+<dialog class="event-auth-dialog" id="eventAuthDialog" aria-labelledby="eventAuthTitle"><div class="event-auth-card"><div class="event-auth-heading"><div><span class="eyebrow">Aqmola Hub</span><h2 id="eventAuthTitle">Войти в аккаунт</h2></div><button class="dialog-close" id="closeEventAuth" type="button" aria-label="Закрыть окно">×</button></div><p class="event-auth-intro">Войдите или создайте аккаунт, чтобы записываться и публиковать события.</p><div class="event-auth-tabs" role="tablist" aria-label="Действие с аккаунтом"><button type="button" data-auth-tab="register" role="tab" aria-selected="true">Создать аккаунт</button><button type="button" data-auth-tab="login" role="tab" aria-selected="false">У меня есть аккаунт</button></div><form class="event-auth-form" id="eventSignupForm"><label>Имя и фамилия<input name="fullName" id="eventSignupName" type="text" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label><label>Email<input name="email" id="eventSignupEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>Пароль<input name="password" id="eventSignupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов"></label><button class="button" type="submit">Создать аккаунт</button></form><form class="event-auth-form" id="eventLoginForm" hidden><label>Email<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required placeholder="Ваш пароль"></label><button class="button" type="submit">Войти</button></form><p class="event-auth-message" id="eventAuthMessage" role="status" aria-live="polite"></p></div></dialog>
+
+<dialog class="event-auth-dialog create-event-dialog" id="createEventDialog" aria-labelledby="createEventTitle"><div class="event-auth-card create-event-card"><div class="event-auth-heading"><div><span class="eyebrow">Сообщество Aqmola Hub</span><h2 id="createEventTitle">Новое мероприятие</h2></div><button class="dialog-close" id="closeCreateEvent" type="button" aria-label="Закрыть окно">×</button></div><p class="event-auth-intro">Заполните информацию о событии. Обложка обязательна.</p><form class="event-auth-form create-event-form" id="createEventForm">
+  <label class="form-wide">Название<input name="title" type="text" required maxlength="120" placeholder="Например, AI Workshop в Кокшетау"></label>
+  <label>Направление<select name="category" required><option value="">Выберите</option><option>Стартапы</option><option>Искусственный интеллект</option><option>Разработка</option><option>Робототехника</option><option>Хакатон</option><option>Образование</option><option>Другое</option></select></label>
+  <label>Формат<select name="format" required><option value="offline">Офлайн</option><option value="online">Онлайн</option><option value="hybrid">Гибридный</option></select></label>
+  <label>Регион<input name="region" type="text" required maxlength="80" value="Кокшетау"></label>
+  <label>Место проведения<input name="venue" type="text" required maxlength="120" placeholder="Aqmola Hub / онлайн"></label>
+  <label class="form-wide">Адрес или ссылка для участия<input name="address" type="text" required maxlength="220" placeholder="Улица, дом или ссылка на подключение"></label>
+  <label>Начало<input name="startsAt" type="datetime-local" required></label><label>Окончание<input name="endsAt" type="datetime-local" required></label>
+  <label class="form-wide">Коротко о событии<textarea name="summary" required maxlength="240" rows="2" placeholder="Краткое описание для карточки"></textarea></label>
+  <label class="form-wide">Подробное описание<textarea name="details" required maxlength="4000" rows="4" placeholder="Что ждёт участников"></textarea></label>
+  <label>Организатор<input name="organizerName" type="text" maxlength="120" placeholder="Ваше имя или команда"></label><label>Призовой фонд<input name="prizeFund" type="text" maxlength="120" placeholder="Не предусмотрен / уточняется"></label><label>Лимит участников<input name="capacity" type="text" maxlength="100" placeholder="Например, 40 мест"></label>
+  <label class="form-wide">Программа<textarea name="program" maxlength="1600" rows="3" placeholder="Каждый пункт программы — с новой строки"></textarea></label>
+  <label class="form-wide">Для кого это событие<input name="forWhom" type="text" maxlength="240" placeholder="Кому будет полезно"></label>
+  <label class="form-wide cover-upload">Фотография мероприятия<input name="cover" id="createEventCover" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required><small>Обязательная обложка: JPEG, PNG, WebP или AVIF, до 10 МБ.</small></label>
+  <div class="event-image-preview form-wide" id="createEventPreview" hidden><img id="createEventPreviewImage" alt="Предпросмотр обложки"><span>Предпросмотр обложки мероприятия</span></div>
+  <div class="event-create-actions form-wide"><button class="button secondary" id="cancelCreateEvent" type="button">Отмена</button><button class="button" type="submit">Опубликовать мероприятие</button></div><p class="event-create-message form-wide" id="createEventMessage" role="status" aria-live="polite"></p>
+</form></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase.js"></script><script src="./page-transitions.js"></script><script src="./hub-events.js"></script><script src="./aqmola-events-app.js"></script>
+</body></html>

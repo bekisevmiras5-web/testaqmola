@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5"><meta name="description" content="Подробности мероприятия и регистрация на Aqmola Hub.">
+  <title>Мероприятие — Aqmola Hub</title>
+  <script>(()=>{try{const saved=localStorage.getItem("aqmola-theme"),preferred=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved==="dark"||saved==="light"?saved:preferred;}catch{document.documentElement.dataset.theme="light";}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./hub-pages.css"><link rel="stylesheet" href="./event-directory.css"><link rel="stylesheet" href="./page-transitions.css">
+</head>
+<body><div class="page-shell">
+  <header class="page-header">
+    <a class="brand" href="./sushki.html" aria-label="Aqmola Hub — главная"><span class="logo" aria-hidden="true"></span><span><span class="brand-name">Aqmola Hub</span><small class="brand-tag">Create. Connect. Innovate.</small></span></a>
+    <nav class="top-nav" aria-label="Основная навигация"><a href="./sushki.html">Главная</a><a class="active" aria-current="page" href="./events.html">Мероприятия</a><a href="./news.html">Новости</a><a href="./contacts.html">Контакты</a><a href="./hub-market.html">Hub Market</a></nav>
+    <div class="header-actions"><button class="account-link" id="eventAccountButton" type="button">Войти</button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Сменить тему"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button></div>
+  </header>
+  <main class="event-detail-main"><a class="back-link" href="./events.html">← Все мероприятия</a><div id="eventDetail" aria-live="polite"><p class="event-loading">Загружаем мероприятие…</p></div></main>
+  <footer class="page-footer"><a class="footer-brand" href="./sushki.html"><span class="logo" aria-hidden="true"></span><span>Aqmola Hub</span></a><span>© 2026 Aqmola Hub · Акмолинская область</span><a href="./contacts.html">Связаться с командой</a></footer>
+</div>
+<dialog class="event-auth-dialog" id="eventAuthDialog" aria-labelledby="eventAuthTitle"><div class="event-auth-card">
+  <div class="event-auth-heading"><div><span class="eyebrow">Aqmola Hub</span><h2 id="eventAuthTitle">Аккаунт для регистрации</h2></div><button class="dialog-close" id="closeEventAuth" type="button" aria-label="Закрыть окно">×</button></div>
+  <p class="event-auth-intro">Войдите или создайте аккаунт, чтобы записаться и видеть свои мероприятия.</p>
+  <div class="event-auth-tabs" role="tablist" aria-label="Действие с аккаунтом"><button type="button" data-auth-tab="register" role="tab" aria-selected="true">Создать аккаунт</button><button type="button" data-auth-tab="login" role="tab" aria-selected="false">У меня есть аккаунт</button></div>
+  <form class="event-auth-form" id="eventSignupForm"><label>Имя и фамилия<input name="fullName" id="eventSignupName" type="text" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label><label>Email<input name="email" id="eventSignupEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>Пароль<input name="password" id="eventSignupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов"></label><button class="button" type="submit">Создать аккаунт и записаться</button></form>
+  <form class="event-auth-form" id="eventLoginForm" hidden><label>Email<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required placeholder="Ваш пароль"></label><button class="button" type="submit">Войти и записаться</button></form>
+  <p class="event-auth-message" id="eventAuthMessage" role="status" aria-live="polite"></p>
+</div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase.js"></script><script src="./page-transitions.js"></script><script src="./hub-events.js"></script><script src="./aqmola-events-app.js"></script>
+</body>
+</html>

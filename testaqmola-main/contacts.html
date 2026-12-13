@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="Контакты Aqmola Hub и способы связаться с командой.">
+  <title>Контакты — Aqmola Hub</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("aqmola-theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred;
+      } catch { document.documentElement.dataset.theme = "light"; }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./hub-pages.css?v=20261213"><link rel="stylesheet" href="./contacts.css?v=20261213"><link rel="stylesheet" href="./page-transitions.css?v=20261213">
+</head>
+<body>
+<div class="page-shell">
+  <header class="page-header">
+    <a class="brand" href="./sushki.html" aria-label="Aqmola Hub — главная"><span class="logo" aria-hidden="true"></span><span><span class="brand-name">Aqmola Hub</span><small class="brand-tag">Create. Connect. Innovate.</small></span></a>
+    <nav class="top-nav" aria-label="Основная навигация">
+      <a href="./sushki.html">Главная</a><a href="./events.html">Мероприятия</a><a href="./news.html">Новости</a><a class="active" aria-current="page" href="./contacts.html">Контакты</a><a href="./hub-market.html">Hub Market</a>
+    </nav>
+    <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Сменить тему"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button></div>
+  </header>
+  <main>
+    <section class="page-hero contact-hero">
+      <p class="eyebrow">Aqmola Hub / контакты</p>
+      <h1>Связаться проще,<br><span>чем кажется.</span></h1>
+      <p class="lead">Напишите по любому удобному каналу или оставьте сообщение через форму — команда ответит в рабочее время.</p>
+    </section>
+
+    <section class="contact-grid" aria-label="Контакты Aqmola Hub">
+      <article class="contact-main">
+        <div class="contact-heading">
+          <p class="eyebrow">Напишите нам</p>
+          <h2>Расскажите о своей задаче</h2>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="contact-form-row">
+            <label>Имя<input type="text" name="name" autocomplete="name" required placeholder="Ваше имя"></label>
+            <label>Email или телефон<input type="text" name="contact" autocomplete="email" required placeholder="name@example.com"></label>
+          </div>
+          <label>Тема
+            <select name="topic" required>
+              <option value="">Выберите тему</option>
+              <option>Партнёрство</option>
+              <option>Участие в мероприятии</option>
+              <option>Вопрос о проекте</option>
+              <option>Другое</option>
+            </select>
+          </label>
+          <label>Сообщение<textarea name="message" rows="5" required placeholder="Коротко опишите, чем мы можем помочь"></textarea></label>
+          <div class="contact-form-actions"><button class="button" type="submit">Отправить сообщение</button><span id="contactStatus" role="status" aria-live="polite"></span></div>
+        </form>
+      </article>
+
+      <aside class="contact-side">
+        <article class="contact-channel">
+          <span class="channel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
+          </span>
+          <div><span>Email</span><a href="mailto:hello@aqmolahub.kz">hello@aqmolahub.kz</a></div>
+        </article>
+        <article class="contact-channel">
+          <span class="channel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"></path><path d="M8 8h8M8 12h5"></path></svg>
+          </span>
+          <div><span>Телефон</span><a href="tel:+77771234567">+7 777 123 45 67</a></div>
+        </article>
+        <article class="contact-channel">
+          <span class="channel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12A7 7 0 1 0 5 9c0 5.8 7 12 7 12Z"></path><circle cx="12" cy="9" r="2"></circle></svg>
+          </span>
+          <div><span>Локация</span><p>Кокшетау, Акмолинская область</p></div>
+        </article>
+        <article class="contact-social">
+          <p class="eyebrow">Мы в соцсетях</p>
+          <a href="https://astanahub.com/" target="_blank" rel="noopener noreferrer"><span class="social-mark">AH</span><span><strong>Astana Hub</strong><small>Официальный сайт</small></span><b>↗</b></a>
+          <a href="https://www.instagram.com/aqmola_hub/" target="_blank" rel="noopener noreferrer"><span class="social-mark instagram-mark">◎</span><span><strong>Aqmola Hub</strong><small>@aqmola_hub</small></span><b>↗</b></a>
+        </article>
+      </aside>
+    </section>
+
+    <section class="contact-links" aria-label="Дополнительные разделы">
+      <a href="./sushki.html"><span>Главная Aqmola Hub</span><b>Перейти →</b></a>
+      <a href="./events.html"><span>Мероприятия и встречи</span><b>Посмотреть →</b></a>
+      <a href="./news.html"><span>Новости сообщества</span><b>Читать →</b></a>
+    </section>
+  </main>
+  <footer class="page-footer"><a class="footer-brand" href="./sushki.html"><span class="logo" aria-hidden="true"></span><span>Aqmola Hub</span></a><span>© 2026 Aqmola Hub · Акмолинская область</span><a href="mailto:hello@aqmolahub.kz">Написать нам →</a></footer>
+</div>
+<script>
+(() => {
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("contactStatus");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Aqmola Hub: ${data.get("topic")}`);
+    const body = encodeURIComponent(
+      `Имя: ${data.get("name")}\n` +
+      `Контакт: ${data.get("contact")}\n` +
+      `Тема: ${data.get("topic")}\n\n` +
+      `${data.get("message")}`
+    );
+    if (status) status.textContent = "Открываем почтовый клиент…";
+    window.location.href = `mailto:hello@aqmolahub.kz?subject=${subject}&body=${body}`;
+  });
+})();
+</script>
+<script src="./page-transitions.js?v=20261213"></script><script src="./hub-pages.js?v=20261213"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="Hub Market объединяет проекты, услуги, продукты и команды Акмолинской области.">
+  <title>Hub Market — Aqmola Hub</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("aqmola-theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred;
+      } catch { document.documentElement.dataset.theme = "light"; }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./hub-pages.css"><link rel="stylesheet" href="./market.css"><link rel="stylesheet" href="./page-transitions.css">
+</head>
+<body>
+<div class="page-shell">
+  <header class="page-header">
+    <a class="brand" href="./sushki.html" aria-label="Aqmola Hub — главная"><span class="logo" aria-hidden="true"></span><span><span class="brand-name">Aqmola Hub</span><small class="brand-tag">Create. Connect. Innovate.</small></span></a>
+    <nav class="top-nav" aria-label="Основная навигация">
+      <a href="./sushki.html">Главная</a><a href="./events.html">Мероприятия</a><a href="./news.html">Новости</a><a href="./contacts.html">Контакты</a><a class="active" aria-current="page" href="./hub-market.html">Hub Market</a>
+    </nav>
+    <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Сменить тему"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button></div>
+  </header>
+  <main>
+    <section class="page-hero market-hero">
+      <p class="eyebrow">Aqmola Hub / Hub Market</p>
+      <h1>Активность приносит<br><span>крутые награды.</span></h1>
+      <p class="lead">Получайте баллы за встречи, чтение новостей и простые задания сообщества, затем обменивайте их на полезные ништяки.</p>
+      <div class="market-balance" aria-live="polite"><span>Ваш баланс</span><strong><b id="marketPoints">180</b> баллов</strong><a href="#marketRewards">Обменять награды ↓</a></div>
+    </section>
+
+    <section class="quest-section" aria-labelledby="questTitle">
+      <div class="market-heading"><div><p class="eyebrow">Задания сообщества</p><h2 id="questTitle">Квесты на сегодня</h2></div><span id="questProgress">0 из 4 выполнено</span></div>
+      <div class="quest-grid" id="questGrid">
+        <article class="quest-card" data-task="login">
+          <div class="quest-icon quest-green" aria-hidden="true">★</div>
+          <div class="quest-copy"><span>Ежедневный квест</span><h3>Зайти в Hub сегодня</h3><p>Откройте Hub Market хотя бы один раз сегодня.</p></div>
+          <button class="quest-action" type="button" data-quest="login" data-reward="20">Получить +20</button>
+        </article>
+        <article class="quest-card" data-task="news">
+          <div class="quest-icon quest-blue" aria-hidden="true">◫</div>
+          <div class="quest-copy"><span>Быстрое задание</span><h3>Прочитать новость</h3><p>Откройте одну статью в разделе «Новости».</p></div>
+          <a class="quest-action quest-link" href="./news.html?fromMarket=1" data-quest-link="news">Прочитать новость</a>
+        </article>
+        <article class="quest-card" data-task="event">
+          <div class="quest-icon quest-orange" aria-hidden="true">⌖</div>
+          <div class="quest-copy"><span>Участие в жизни Hub</span><h3>Посетить мероприятие</h3><p>Запишитесь на любое событие в афише.</p></div>
+          <a class="quest-action quest-link" href="./events.html" data-quest-link="event">Открыть афишу</a>
+        </article>
+        <article class="quest-card" data-task="profile">
+          <div class="quest-icon quest-purple" aria-hidden="true">◎</div>
+          <div class="quest-copy"><span>Профиль сообщества</span><h3>Заполнить контактные данные</h3><p>Укажите имя и интересующую сферу.</p></div>
+          <button class="quest-action" type="button" data-quest="profile" data-reward="50">Получить +50</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="market-section" id="marketRewards" aria-labelledby="rewardsTitle">
+      <div class="market-heading"><div><p class="eyebrow">Каталог наград</p><h2 id="rewardsTitle">На что можно обменять баллы</h2></div><button class="market-history" id="openHistory" type="button">История баллов</button></div>
+      <div class="reward-grid">
+        <article class="reward-card">
+          <div class="reward-art reward-coffee"><span>☕</span></div>
+          <div class="reward-body"><div><span class="reward-tag">На площадке</span><h3>Кофе в Aqmola Hub</h3></div><p>Получите напиток после участия в очном событии.</p><div class="reward-footer"><strong>120 баллов</strong><button type="button" data-buy="Кофе в Aqmola Hub" data-price="120">Получить</button></div></div>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art reward-notebook"><span>✎</span></div>
+          <div class="reward-body"><div><span class="reward-tag">Мерч Hub</span><h3>Блокнот сообщества</h3></div><p>Личный блокнот для заметок, идей и новых проектов.</p><div class="reward-footer"><strong>250 баллов</strong><button type="button" data-buy="Блокнот сообщества" data-price="250">Получить</button></div></div>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art reward-workshop"><span>⌘</span></div>
+          <div class="reward-body"><div><span class="reward-tag">Обучение</span><h3>Место на воркшопе</h3></div><p>Приоритетное участие в выбранном практическом воркшопе.</p><div class="reward-footer"><strong>600 баллов</strong><button type="button" data-buy="Место на воркшопе" data-price="600">Получить</button></div></div>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art reward-mentor"><span>◎</span></div>
+          <div class="reward-body"><div><span class="reward-tag">Экспертная помощь</span><h3>Разбор идеи с ментором</h3></div><p>30 минут индивидуальной консультации по вашему проекту.</p><div class="reward-footer"><strong>1200 баллов</strong><button type="button" data-buy="Разбор идеи с ментором" data-price="1200">Получить</button></div></div>
+        </article>
+      </div>
+      <p class="market-message" id="marketMessage" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="page-footer"><a class="footer-brand" href="./sushki.html"><span class="logo" aria-hidden="true"></span><span>Aqmola Hub</span></a><span>© 2026 Aqmola Hub · Акмолинская область</span><a href="mailto:market@aqmola-hub.kz">Предложить проект →</a></footer>
+</div>
+<dialog class="market-dialog" id="profileQuestDialog" aria-labelledby="profileQuestTitle">
+  <form class="market-dialog-card" id="profileQuestForm">
+    <button class="dialog-close" id="closeProfileQuest" type="button" aria-label="Закрыть">×</button>
+    <p class="eyebrow">Квест профиля</p>
+    <h2 id="profileQuestTitle">Заполните мини-профиль</h2>
+    <label>Имя<input name="name" type="text" required maxlength="80" placeholder="Как к вам обращаться"></label>
+    <label>Интересующая сфера
+      <select name="interest" required><option value="">Выберите сферу</option><option>Искусственный интеллект</option><option>Разработка</option><option>Стартапы</option><option>Дизайн</option><option>Маркетинг</option><option>Робототехника</option></select>
+    </label>
+    <button class="button" type="submit">Сохранить и получить 50 баллов</button>
+  </form>
+</dialog>
+<dialog class="market-dialog" id="historyDialog" aria-labelledby="historyTitle">
+  <div class="market-dialog-card">
+    <button class="dialog-close" id="closeHistory" type="button" aria-label="Закрыть">×</button>
+    <p class="eyebrow">Hub Market</p>
+    <h2 id="historyTitle">История баллов</h2>
+    <div class="points-history" id="pointsHistory"></div>
+  </div>
+</dialog>
+<script src="./page-transitions.js"></script><script src="./hub-pages.js"></script><script src="./market.js"></script>
+</body>
+</html>

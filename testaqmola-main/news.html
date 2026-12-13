@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="Новости, проекты и возможности Aqmola Hub.">
+  <title>Новости — Aqmola Hub</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("aqmola-theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred;
+      } catch { document.documentElement.dataset.theme = "light"; }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./hub-pages.css?v=20261213"><link rel="stylesheet" href="./news.css?v=20261213"><link rel="stylesheet" href="./page-transitions.css?v=20261213">
+</head>
+<body>
+<div class="page-shell">
+  <header class="page-header">
+    <a class="brand" href="./sushki.html" aria-label="Aqmola Hub — главная"><span class="logo" aria-hidden="true"></span><span><span class="brand-name">Aqmola Hub</span><small class="brand-tag">Create. Connect. Innovate.</small></span></a>
+    <nav class="top-nav" aria-label="Основная навигация">
+      <a href="./sushki.html">Главная</a><a href="./events.html">Мероприятия</a><a class="active" aria-current="page" href="./news.html">Новости</a><a href="./contacts.html">Контакты</a><a href="./hub-market.html">Hub Market</a>
+    </nav>
+    <div class="header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Сменить тему"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button></div>
+  </header>
+  <main>
+    <section class="page-hero news-hero"><p class="eyebrow">Aqmola Hub / IT-журнал</p><h1>Технологии, которые<br><span>меняют жизнь.</span></h1><p class="lead">Редакционная подборка про искусственный интеллект, стартапы и цифровые изменения в Казахстане и мире.</p></section>
+    <section class="monthly-news" aria-labelledby="monthlyNewsTitle">
+      <div class="monthly-heading"><div><p class="eyebrow">Редакционный выбор</p><h2 id="monthlyNewsTitle">Главные новости декабря</h2></div><div class="monthly-controls"><span class="monthly-count">6 материалов</span><button id="monthlyPrev" type="button" aria-label="Предыдущая новость">←</button><button id="monthlyNext" type="button" aria-label="Следующая новость">→</button></div></div>
+      <div class="monthly-grid" id="monthlyGrid" aria-label="Лента главных новостей"></div>
+    </section>
+    <div class="news-toolbar">
+      <div class="news-feed-heading"><p class="eyebrow">Свежие материалы</p><h2>Главное в сфере IT</h2></div>
+      <label class="news-search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        <span class="visually-hidden">Поиск по новостям</span>
+        <input id="newsSearch" class="news-search" type="search" placeholder="Поиск по новостям" autocomplete="off">
+      </label>
+    </div>
+    <section id="newsGrid" class="news-grid" aria-label="Подборка IT-новостей"></section>
+    <p id="newsEmpty" class="empty-events" hidden>По вашему запросу ничего не найдено.</p>
+  </main>
+  <footer class="page-footer"><a class="footer-brand" href="./sushki.html"><span class="logo" aria-hidden="true"></span><span>Aqmola Hub</span></a><span>© 2026 Aqmola Hub · Акмолинская область</span><a href="./events.html">Мероприятия →</a></footer>
+</div>
+<dialog class="news-dialog" id="newsDialog" aria-labelledby="newsDialogTitle">
+  <article class="news-dialog-card">
+    <button class="dialog-close" id="closeNewsDialog" type="button" aria-label="Закрыть статью">×</button>
+    <div id="newsDialogContent"></div>
+  </article>
+</dialog>
+<script src="./page-transitions.js?v=20261213"></script><script src="./hub-pages.js?v=20261213"></script><script src="./news.js?v=20261213"></script>
+</body>
+</html>
